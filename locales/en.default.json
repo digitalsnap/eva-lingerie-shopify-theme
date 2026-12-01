@@ -416,7 +416,8 @@
       "payment_methods": "Payment methods",
       "social": "Social media",
       "opens_new_window": "opens in a new window",
-      "choose_menu": "Choose a menu for this column in the theme editor."
+      "choose_menu": "Choose a menu for this column in the theme editor.",
+      "subscribe": "Subscribe"
     },
     "collection": {
       "categories": "Categories",
@@ -574,6 +575,9 @@
       "copied": "Copied",
       "applied": "Applied to your bag.",
       "start_shopping": "Start shopping"
+    },
+    "announcement": {
+      "instagram": "Eva on Instagram (opens in a new window)"
     }
   }
 }

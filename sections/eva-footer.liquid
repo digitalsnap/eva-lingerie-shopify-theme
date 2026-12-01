@@ -3,14 +3,129 @@
   assign social_urls = settings.eva_social_instagram | append: '|' | append: settings.eva_social_tiktok | append: '|' | append: settings.eva_social_facebook | append: '|' | append: settings.eva_social_pinterest | append: '|' | append: settings.eva_social_youtube | split: '|'
 -%}
 
+{%- assign brand_layout = false -%}
+{%- if section.settings.layout == 'brand' -%}
+  {%- assign brand_layout = true -%}
+{%- endif -%}
+
 <div
-  class="eva-footer eva-section eva-scheme-{{ section.settings.color_scheme }}"
+  class="eva-footer eva-footer--{{ section.settings.layout }} eva-section eva-scheme-{{ section.settings.color_scheme }}"
   style="--eva-pt: {{ section.settings.padding_top }}px; --eva-pb: {{ section.settings.padding_bottom }}px;"
 >
   <div class="eva-page">
-    <div class="eva-footer__menus">
-      {% content_for 'blocks' %}
-    </div>
+    {%- if brand_layout -%}
+      <div class="eva-footer__brand-row">
+        <div class="eva-footer__brand">
+          {%- if section.settings.brand_image != blank -%}
+            {{
+              section.settings.brand_image
+              | image_url: width: 900
+              | image_tag:
+                widths: '300, 450, 600, 900',
+                sizes: '(min-width: 750px) 20rem, 70vw',
+                loading: 'lazy',
+                alt: '',
+                class: 'eva-footer__brand-image'
+            }}
+          {%- endif -%}
+          <a
+            href="{{ routes.root_url }}"
+            class="eva-footer__logo"
+          >
+            {%- if settings.logo != blank -%}
+              {{
+                settings.logo
+                | image_url: width: 600
+                | image_tag: widths: '200, 400, 600', sizes: '12rem', loading: 'lazy', alt: shop.name, class: 'eva-footer__logo-image'
+              }}
+            {%- else -%}
+              {{- shop.name | escape -}}
+            {%- endif -%}
+          </a>
+        </div>
+        <div class="eva-footer__menus">
+          {% content_for 'blocks' %}
+        </div>
+      </div>
+
+      <div class="eva-footer__signup-row">
+        {%- if section.settings.show_newsletter -%}
+          <div class="eva-footer__signup">
+            {%- if section.settings.newsletter_text != blank -%}
+              <p class="eva-footer__signup-text">{{ section.settings.newsletter_text }}</p>
+            {%- endif -%}
+            {%- form 'customer', id: 'EvaFooterSignup', class: 'eva-footer__form' -%}
+              <input
+                type="hidden"
+                name="contact[tags]"
+                value="newsletter"
+              >
+              <label
+                for="EvaFooterEmail"
+                class="visually-hidden"
+              >
+                {{- 'eva.newsletter.email_label' | t -}}
+              </label>
+              <input
+                id="EvaFooterEmail"
+                class="eva-footer__input"
+                type="email"
+                name="contact[email]"
+                autocomplete="email"
+                autocapitalize="off"
+                spellcheck="false"
+                required
+                placeholder="{{ 'eva.newsletter.email_label' | t | escape }}"
+                {% if form.errors %}
+                  aria-invalid="true"
+                  aria-describedby="EvaFooterSignupMessage"
+                {% endif %}
+              >
+              <button
+                type="submit"
+                class="eva-footer__submit"
+                aria-label="{{ 'eva.footer.subscribe' | t }}"
+              >
+                {%- render 'eva-icon', icon: 'arrow' -%}
+              </button>
+              {%- if form.posted_successfully? -%}
+                <p
+                  id="EvaFooterSignupMessage"
+                  class="eva-footer__message"
+                  role="status"
+                >
+                  {{- 'eva.newsletter.success' | t -}}
+                </p>
+              {%- elsif form.errors -%}
+                <p
+                  id="EvaFooterSignupMessage"
+                  class="eva-footer__message"
+                  role="alert"
+                >
+                  {{- 'eva.newsletter.error' | t -}}
+                </p>
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+        {%- endif -%}
+
+        {%- if settings.eva_social_instagram != blank -%}
+          <a
+            href="{{ settings.eva_social_instagram }}"
+            class="eva-footer__icon-link"
+            rel="me noopener"
+            target="_blank"
+            aria-label="{{ 'eva.announcement.instagram' | t }}"
+          >
+            {%- render 'eva-icon', icon: 'instagram' -%}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <div class="eva-footer__menus">
+        {% content_for 'blocks' %}
+      </div>
+    {%- endif -%}
 
     <div class="eva-footer__bottom">
       <p class="eva-footer__copyright eva-caption">
@@ -23,7 +138,7 @@
         {%- render 'eva-localization', id_prefix: 'EvaFooter' -%}
       {%- endif -%}
 
-      {%- if social_urls.size > 0 -%}
+      {%- if social_urls.size > 0 and brand_layout == false -%}
         {%- capture social_items -%}
           {%- for url in social_urls -%}
             {%- if url != blank -%}
@@ -144,6 +259,160 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
+
+  /* Brand: photo and logo at the start, quick links at the end, then the email row and the icons,
+     then payment methods centred above the copyright. */
+  .eva-footer__brand-row {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .eva-footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .eva-footer__brand-image {
+    width: min(100%, 20rem);
+    height: auto;
+  }
+
+  .eva-footer__logo {
+    color: inherit;
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight);
+    font-size: 1.75rem;
+    letter-spacing: 0.3em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .eva-footer__logo-image {
+    width: auto;
+    height: 3rem;
+  }
+
+  .eva-footer--brand .eva-footer__menus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 3.5rem;
+  }
+
+  .eva-footer--brand .eva-footer__heading {
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 1.125rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+
+  .eva-footer--brand .eva-footer__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-block: 0;
+    font-size: 0.875rem;
+    color: color-mix(in srgb, var(--eva-fg) 75%, transparent);
+  }
+
+  .eva-footer__signup-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-block-start: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .eva-footer__signup {
+    flex: 1 1 22rem;
+    max-inline-size: 36rem;
+  }
+
+  .eva-footer__signup-text {
+    margin: 0 0 1rem;
+    font-size: 1.0625rem;
+  }
+
+  .eva-footer__form {
+    --color-input-border: var(--eva-fg);
+
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .eva-footer__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 2.875rem;
+    padding-inline: 1rem 3.25rem;
+    border: 1px solid var(--eva-fg);
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font-size: 0.9375rem;
+  }
+
+  .eva-footer__submit {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .eva-footer__submit .eva-icon,
+  .eva-footer__icon-link .eva-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .eva-footer__message {
+    flex-basis: 100%;
+    margin: 0.75rem 0 0;
+    font-size: 0.8125rem;
+  }
+
+  .eva-footer__icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: inherit;
+  }
+
+  .eva-footer--brand .eva-footer__bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .eva-footer--brand .eva-footer__payments {
+    order: -1;
+    align-self: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .eva-footer__brand-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+    }
+
+    .eva-footer--brand .eva-footer__menus {
+      justify-content: flex-end;
+      text-align: end;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -161,6 +430,37 @@
     }
   ],
   "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:eva.settings.layout",
+      "options": [
+        { "value": "columns", "label": "t:eva.options.footer_columns" },
+        { "value": "brand", "label": "t:eva.options.footer_brand" }
+      ],
+      "default": "columns"
+    },
+    {
+      "type": "image_picker",
+      "id": "brand_image",
+      "label": "t:eva.settings.brand_image",
+      "info": "t:eva.info.brand_image",
+      "visible_if": "{{ section.settings.layout == 'brand' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "t:eva.settings.show_newsletter",
+      "default": true,
+      "visible_if": "{{ section.settings.layout == 'brand' }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "newsletter_text",
+      "label": "t:eva.settings.text",
+      "default": "Join the list for new pieces and private offers.",
+      "visible_if": "{{ section.settings.layout == 'brand' }}"
+    },
     {
       "type": "checkbox",
       "id": "show_localization",

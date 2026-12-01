@@ -14,47 +14,26 @@
     "footer": {
       "type": "eva-footer",
       "blocks": {
-        "menu_shop": {
+        "menu_quick_links": {
           "type": "_eva-footer-menu",
           "settings": {
-            "heading": "Shop",
-            "menu": "main-menu"
-          }
-        },
-        "menu_account": {
-          "type": "_eva-footer-menu",
-          "settings": {
-            "heading": "Account",
-            "menu": ""
-          }
-        },
-        "menu_information": {
-          "type": "_eva-footer-menu",
-          "settings": {
-            "heading": "Information",
+            "heading": "Quick links",
             "menu": "footer"
-          }
-        },
-        "menu_legal": {
-          "type": "_eva-footer-menu",
-          "settings": {
-            "heading": "Legal",
-            "menu": ""
           }
         }
       },
       "block_order": [
-        "menu_shop",
-        "menu_account",
-        "menu_information",
-        "menu_legal"
+        "menu_quick_links"
       ],
       "settings": {
-        "show_localization": true,
+        "show_localization": false,
         "show_payment_icons": true,
         "color_scheme": "ivory",
-        "padding_top": 64,
-        "padding_bottom": 40
+        "padding_top": 48,
+        "padding_bottom": 32,
+        "layout": "brand",
+        "show_newsletter": true,
+        "newsletter_text": "Join the list for new pieces and private offers."
       }
     },
     "welcome_offer": {

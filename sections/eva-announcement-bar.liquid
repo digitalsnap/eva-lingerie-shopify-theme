@@ -1,23 +1,102 @@
-{%- if section.settings.text != blank -%}
-  <div class="eva-announcement eva-scheme-{{ section.settings.color_scheme }}">
-    <p class="eva-announcement__text eva-page">
-      {%- if section.settings.link != blank -%}
+{%- liquid
+  assign instagram = ''
+  if section.settings.show_instagram
+    assign instagram = settings.eva_social_instagram
+  endif
+  assign link = section.settings.link | default: instagram
+
+  # A bar that only points to Instagram waits for the address (the editor still shows it).
+  assign show_bar = true
+  if section.settings.text == blank
+    assign show_bar = false
+  elsif section.settings.show_instagram and link == blank and request.design_mode == false
+    assign show_bar = false
+  endif
+-%}
+
+{%- if show_bar -%}
+  <div class="eva-announcement eva-announcement--{{ section.settings.style }} eva-scheme-{{ section.settings.color_scheme }}">
+    <div class="eva-page eva-announcement__inner">
+      {%- if instagram != blank -%}
         <a
-          href="{{ section.settings.link }}"
-          class="eva-announcement__link"
+          href="{{ instagram }}"
+          class="eva-announcement__social"
+          rel="me noopener"
+          target="_blank"
+          aria-label="{{ 'eva.announcement.instagram' | t }}"
         >
-          {{- section.settings.text | escape -}}
+          {%- render 'eva-icon', icon: 'instagram' -%}
         </a>
-      {%- else -%}
-        {{- section.settings.text | escape -}}
       {%- endif -%}
-    </p>
+      <p class="eva-announcement__text">
+        {%- if link != blank -%}
+          <a
+            href="{{ link }}"
+            class="eva-announcement__link"
+            {% if link == instagram %}
+              rel="me noopener"
+              target="_blank"
+            {% endif %}
+          >
+            {{- section.settings.text | escape -}}
+            {%- if section.settings.style == 'plain' -%}
+              {%- render 'eva-icon', icon: 'arrow', class: 'eva-announcement__arrow' -%}
+            {%- endif -%}
+          </a>
+        {%- else -%}
+          {{- section.settings.text | escape -}}
+        {%- endif -%}
+      </p>
+    </div>
   </div>
 {%- endif -%}
 
 {% stylesheet %}
   .eva-announcement {
     text-align: center;
+  }
+
+  .eva-announcement__inner {
+    position: relative;
+  }
+
+  .eva-announcement__social {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    display: inline-flex;
+    align-items: center;
+    width: 2.75rem;
+    color: inherit;
+  }
+
+  .eva-announcement__inner:has(.eva-announcement__social) .eva-announcement__text {
+    padding-inline: 2.75rem;
+  }
+
+  .eva-announcement__social .eva-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  /* Plain: sentence case at reading size, with an arrow when it links somewhere. */
+  .eva-announcement--plain .eva-announcement__text {
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: none;
+  }
+
+  .eva-announcement--plain .eva-announcement__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .eva-announcement__arrow {
+    width: 0.9375rem;
+    height: 0.9375rem;
   }
 
   .eva-announcement__text {
@@ -61,6 +140,23 @@
       "type": "url",
       "id": "link",
       "label": "t:eva.settings.link"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:eva.settings.style",
+      "options": [
+        { "value": "label", "label": "t:eva.options.style_label" },
+        { "value": "plain", "label": "t:eva.options.style_plain" }
+      ],
+      "default": "label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_instagram",
+      "label": "t:eva.settings.show_instagram",
+      "info": "t:eva.info.show_instagram",
+      "default": false
     },
     {
       "type": "select",

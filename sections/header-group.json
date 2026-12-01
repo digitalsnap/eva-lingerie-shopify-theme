@@ -14,9 +14,11 @@
     "announcement": {
       "type": "eva-announcement-bar",
       "settings": {
-        "text": "Free shipping on orders over [amount] · Ships to Europe, US and UAE",
+        "text": "Follow us on Instagram",
         "link": "",
-        "color_scheme": "wine"
+        "color_scheme": "wine",
+        "style": "plain",
+        "show_instagram": true
       }
     },
     "header": {
@@ -28,12 +30,24 @@
         "show_account": true,
         "sticky": true,
         "color_scheme": "ivory",
-        "layout": "stacked"
+        "layout": "logo_left",
+        "show_localization": true
+      }
+    },
+    "announcement_offer": {
+      "type": "eva-announcement-bar",
+      "settings": {
+        "text": "Free shipping on orders over [amount] · Ships to Europe, US and UAE",
+        "link": "",
+        "style": "label",
+        "show_instagram": false,
+        "color_scheme": "blush"
       }
     }
   },
   "order": [
     "announcement",
-    "header"
+    "header",
+    "announcement_offer"
   ]
 }

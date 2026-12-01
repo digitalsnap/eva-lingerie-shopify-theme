@@ -487,6 +487,25 @@ summary::-webkit-details-marker {
   color: var(--eva-bg, var(--eva-ivory));
 }
 
+/* Thin outline in the text colour, sentence case; a second hairline appears on hover. */
+.eva-button--ghost {
+  min-height: 2.8125rem;
+  padding: 0.75rem 1.875rem;
+  background-color: transparent;
+  border-color: currentcolor;
+  color: var(--eva-fg, currentcolor);
+  font-family: var(--font-body--family);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  transition: box-shadow var(--eva-duration) var(--eva-ease);
+}
+
+.eva-button--ghost:hover {
+  box-shadow: inset 0 0 0 1px currentcolor;
+}
+
 .eva-button--gold {
   background-color: var(--eva-gold);
   border-color: var(--eva-gold);

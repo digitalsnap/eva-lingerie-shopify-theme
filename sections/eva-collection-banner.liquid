@@ -27,7 +27,7 @@
     </div>
   {%- endif -%}
 
-  <div class="eva-page eva-collection-banner__content">
+  <div class="eva-page eva-collection-banner__content eva-collection-banner__content--{{ section.settings.content_align }}">
     {%- if section.settings.eyebrow != blank -%}
       <p class="eva-eyebrow eva-collection-banner__eyebrow">{{ section.settings.eyebrow | escape }}</p>
     {%- endif -%}
@@ -87,6 +87,11 @@
   .eva-collection-banner__description {
     max-inline-size: 36rem;
   }
+
+  .eva-collection-banner__content--start {
+    align-items: flex-start;
+    text-align: start;
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -106,6 +111,16 @@
       "id": "eyebrow",
       "label": "t:eva.settings.eyebrow",
       "default": "Collection"
+    },
+    {
+      "type": "select",
+      "id": "content_align",
+      "label": "t:eva.settings.content_alignment",
+      "options": [
+        { "value": "center", "label": "t:eva.options.center" },
+        { "value": "start", "label": "t:eva.options.align_start" }
+      ],
+      "default": "center"
     },
     {
       "type": "checkbox",

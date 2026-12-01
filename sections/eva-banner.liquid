@@ -1,22 +1,26 @@
 {%- liquid
   assign image = section.settings.image
   assign image_mobile = section.settings.image_mobile
+  assign image_2 = section.settings.image_2
   assign video = section.settings.video
 
-  # The first section on a template is the hero: it owns the page's h1 and its image is the
-  # Largest Contentful Paint candidate, so it loads eagerly with high priority. Later banners
-  # lazy-load. section.index is nil when rendered outside a template, which counts as "later".
+  # The first section on a template owns the page's h1. The hero (the first section, or one set to
+  # load first under a slim band) is the Largest Contentful Paint candidate, so it loads eagerly
+  # with high priority; later banners lazy-load. section.index is nil outside a template.
   assign is_hero = false
-  if section.index == 1
+  if section.index == 1 or section.settings.priority
     assign is_hero = true
   endif
 
-  if is_hero
+  assign heading_tag = 'h2'
+  if section.index == 1
     assign heading_tag = 'h1'
+  endif
+
+  if is_hero
     assign loading = 'eager'
     assign fetchpriority = 'high'
   else
-    assign heading_tag = 'h2'
     assign loading = 'lazy'
     assign fetchpriority = 'auto'
   endif
@@ -24,8 +28,13 @@
   # Preloading only helps when one file serves every viewport; with a separate mobile image a
   # preload would make phones download the desktop file too.
   assign preload = false
-  if is_hero and image_mobile == blank
+  if is_hero and image_mobile == blank and image_2 == blank
     assign preload = true
+  endif
+
+  assign image_sizes = '100vw'
+  if image_2 != blank
+    assign image_sizes = '50vw'
   endif
 
   assign mobile_widths = '375, 550, 750, 1100, 1500' | split: ', '
@@ -44,9 +53,9 @@
   class="eva-banner eva-scheme-{{ section.settings.color_scheme }}{% if image != blank or video != blank %} eva-on-media-{{ section.settings.media_text }}{% endif %}{% if ratio_desktop == 'screen' %} eva-banner--screen-desktop{% endif %}{% if ratio_mobile == 'screen' %} eva-banner--screen-mobile{% endif %}"
   style="{{ banner_style | strip }}"
 >
-  <div class="eva-banner__media">
+  <div class="eva-banner__media{% if image_2 != blank %} eva-banner__media--pair{% endif %}">
     {%- if image != blank -%}
-      <picture>
+      <picture class="eva-banner__half">
         {%- if image_mobile != blank -%}
           {%- capture mobile_srcset -%}
             {%- for width in mobile_widths -%}
@@ -69,13 +78,27 @@
           | image_url: width: 3200
           | image_tag:
             widths: '375, 550, 750, 1100, 1500, 1800, 2200, 2800, 3200',
-            sizes: '100vw',
+            sizes: image_sizes,
             loading: loading,
             fetchpriority: fetchpriority,
             preload: preload,
             class: 'eva-banner__image'
         }}
       </picture>
+      {%- if image_2 != blank -%}
+        <div class="eva-banner__half">
+          {{
+            image_2
+            | image_url: width: 1800
+            | image_tag:
+              widths: '375, 550, 750, 1100, 1500, 1800',
+              sizes: '50vw',
+              loading: loading,
+              fetchpriority: fetchpriority,
+              class: 'eva-banner__image'
+          }}
+        </div>
+      {%- endif -%}
     {%- elsif video == blank -%}
       {{- 'lifestyle-1' | placeholder_svg_tag: 'eva-banner__image eva-placeholder' -}}
     {%- endif -%}
@@ -175,10 +198,10 @@
             {%- endfor -%}
           </{{ heading_tag }}>
         {%- elsif section.settings.heading != blank -%}
-          <{{ heading_tag }} class="eva-heading eva-heading--{{ section.settings.heading_size }} eva-banner__heading{% if is_hero %} eva-rise{% endif %}">
+          <{{ heading_tag }} class="eva-heading eva-heading--{{ section.settings.heading_size }} eva-banner__heading{% if section.settings.heading_upper %} eva-banner__heading--upper{% endif %}{% if is_hero %} eva-rise{% endif %}">
             {{- section.settings.heading -}}
           </{{ heading_tag }}>
-        {%- elsif is_hero -%}
+        {%- elsif heading_tag == 'h1' -%}
           <h1 class="visually-hidden">{{ shop.name | escape }}</h1>
         {%- endif -%}
 
@@ -193,16 +216,40 @@
           </p>
         {%- endif -%}
 
-        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
-          <a
-            href="{{ section.settings.button_link }}"
-            class="eva-button eva-button--{{ section.settings.button_style }} eva-banner__button{% if is_hero %} eva-rise{% endif %}"
+        {%- liquid
+          assign show_button = false
+          if section.settings.button_label != blank and section.settings.button_link != blank
+            assign show_button = true
+          endif
+          assign show_button_2 = false
+          if section.settings.button_label_2 != blank and section.settings.button_link_2 != blank
+            assign show_button_2 = true
+          endif
+        -%}
+        {%- if show_button or show_button_2 -%}
+          <div
+            class="eva-banner__buttons{% if is_hero %} eva-rise{% endif %}"
             {% if split_heading %}
               style="--eva-rise-delay: {{ follow_delay | plus: 120 }}ms;"
             {% endif %}
           >
-            {{- section.settings.button_label | escape -}}
-          </a>
+            {%- if show_button -%}
+              <a
+                href="{{ section.settings.button_link }}"
+                class="eva-button eva-button--{{ section.settings.button_style }} eva-banner__button"
+              >
+                {{- section.settings.button_label | escape -}}
+              </a>
+            {%- endif -%}
+            {%- if show_button_2 -%}
+              <a
+                href="{{ section.settings.button_link_2 }}"
+                class="eva-button eva-button--{{ section.settings.button_style }} eva-banner__button"
+              >
+                {{- section.settings.button_label_2 | escape -}}
+              </a>
+            {%- endif -%}
+          </div>
         {%- endif -%}
       </div>
     </div>
@@ -244,6 +291,34 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Two photographs side by side, on phones too. */
+  .eva-banner__media--pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eva-banner__media--pair .eva-banner__half {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .eva-banner__heading--upper {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .eva-banner__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1rem;
+    margin-block-start: 0.75rem;
+  }
+
+  .eva-banner__content--bottom-start .eva-banner__buttons {
+    justify-content: flex-start;
   }
 
   /* With no image set, keep the placeholder on the scheme ground so the text stays readable. */
@@ -338,9 +413,6 @@
     max-inline-size: 32rem;
   }
 
-  .eva-banner__button {
-    margin-block-start: 0.75rem;
-  }
 
   @media screen and (min-width: 750px) {
     .eva-banner {
@@ -383,6 +455,19 @@
       "info": "t:eva.info.image_mobile"
     },
     {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "t:eva.settings.image_2",
+      "info": "t:eva.info.image_2"
+    },
+    {
+      "type": "checkbox",
+      "id": "priority",
+      "label": "t:eva.settings.priority",
+      "info": "t:eva.info.priority",
+      "default": false
+    },
+    {
       "type": "video",
       "id": "video",
       "label": "t:eva.settings.video",
@@ -393,7 +478,9 @@
       "id": "ratio_desktop",
       "label": "t:eva.settings.ratio_desktop",
       "options": [
+        { "value": "3 / 2", "label": "3:2" },
         { "value": "16 / 9", "label": "16:9" },
+        { "value": "18 / 7", "label": "18:7" },
         { "value": "21 / 9", "label": "21:9" },
         { "value": "3 / 1", "label": "3:1" },
         { "value": "screen", "label": "t:eva.options.full_screen" }
@@ -407,6 +494,8 @@
       "options": [
         { "value": "4 / 5", "label": "4:5" },
         { "value": "1 / 1", "label": "1:1" },
+        { "value": "8 / 7", "label": "8:7" },
+        { "value": "3 / 2", "label": "3:2" },
         { "value": "3 / 4", "label": "3:4" },
         { "value": "screen", "label": "t:eva.options.full_screen" }
       ],
@@ -482,9 +571,16 @@
       "options": [
         { "value": "xl", "label": "t:eva.options.extra_large" },
         { "value": "lg", "label": "t:eva.options.large" },
-        { "value": "md", "label": "t:eva.options.medium" }
+        { "value": "md", "label": "t:eva.options.medium" },
+        { "value": "sm", "label": "t:eva.options.small" }
       ],
       "default": "xl"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_upper",
+      "label": "t:eva.settings.heading_upper",
+      "default": false
     },
     {
       "type": "inline_richtext",
@@ -503,12 +599,24 @@
       "label": "t:eva.settings.button_link"
     },
     {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "t:eva.settings.button_label_2",
+      "info": "t:eva.info.button_2"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "t:eva.settings.button_link_2"
+    },
+    {
       "type": "select",
       "id": "button_style",
       "label": "t:eva.settings.button_style",
       "info": "t:eva.info.button_style",
       "options": [
         { "value": "outline", "label": "t:eva.options.outline" },
+        { "value": "ghost", "label": "t:eva.options.ghost" },
         { "value": "primary", "label": "t:eva.options.primary_wine" },
         { "value": "gold", "label": "t:eva.options.gold" }
       ],

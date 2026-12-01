@@ -4,6 +4,7 @@
   Renders nothing when the store sells to a single country in a single language.
 
   @param {string} id_prefix - Unique prefix for the form control ids, e.g. 'EvaFooter'.
+  @param {boolean} [compact] - Header size: labels read by screen readers only, an arrow to apply.
 
   @example
   {% render 'eva-localization', id_prefix: 'EvaFooter' %}
@@ -11,7 +12,8 @@
 
 {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
   {%- assign form_id = id_prefix | append: '-LocalizationForm' -%}
-  {%- form 'localization', id: form_id, class: 'eva-localization' -%}
+  {%- capture form_class -%}eva-localization{% if compact %} eva-localization--compact{% endif %}{%- endcapture -%}
+  {%- form 'localization', id: form_id, class: form_class -%}
     {%- if localization.available_countries.size > 1 -%}
       <div class="eva-localization__field">
         <label
@@ -70,8 +72,15 @@
     <button
       type="submit"
       class="eva-link eva-localization__submit"
+      {% if compact %}
+        aria-label="{{ 'eva.localization.update' | t }}"
+      {% endif %}
     >
-      {{- 'eva.localization.update' | t -}}
+      {%- if compact -%}
+        {%- render 'eva-icon', icon: 'arrow', class: 'eva-localization__arrow' -%}
+      {%- else -%}
+        {{- 'eva.localization.update' | t -}}
+      {%- endif -%}
     </button>
   {%- endform -%}
 {%- endif -%}
@@ -112,5 +121,39 @@
     border: 0;
     background: none;
     cursor: pointer;
+  }
+
+  .eva-localization--compact {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .eva-localization--compact .eva-localization__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .eva-localization--compact .eva-localization__select {
+    max-inline-size: 11rem;
+    padding-inline: 0.25rem 0;
+    border: 0;
+    font-size: 0.875rem;
+  }
+
+  .eva-localization--compact .eva-localization__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+  }
+
+  .eva-localization__arrow {
+    width: 1rem;
+    height: 1rem;
   }
 {% endstylesheet %}

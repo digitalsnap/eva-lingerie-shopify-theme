@@ -137,6 +137,11 @@
     </a>
 
     <div class="eva-header__end">
+      {%- if section.settings.show_localization -%}
+        <div class="eva-header__localization">
+          {%- render 'eva-localization', id_prefix: 'EvaHeader', compact: true -%}
+        </div>
+      {%- endif -%}
       {%- if section.settings.show_search -%}
         <button
           type="button"
@@ -432,7 +437,8 @@
     height: var(--eva-logo-height-mobile);
   }
 
-  .eva-header__account {
+  .eva-header__account,
+  .eva-header__localization {
     display: none;
   }
 
@@ -473,6 +479,46 @@
       height: var(--eva-logo-height);
     }
 
+    /* Logo first: the logo at the start, the menu right after it in sentence case, icons at the end. */
+    .eva-header--logo_left .eva-header__inner {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .eva-header--logo_left .eva-header__logo {
+      grid-column: 1;
+      grid-row: 1;
+      text-align: start;
+    }
+
+    .eva-header--logo_left .eva-header__start {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .eva-header--logo_left .eva-header__end {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .eva-header--logo_left .eva-header__menu {
+      gap: 0.25rem 1.75rem;
+    }
+
+    .eva-header--logo_left .eva-header__link {
+      font-family: var(--font-body--family);
+      font-weight: 400;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: color-mix(in srgb, var(--eva-fg) 75%, transparent);
+    }
+
+    .eva-header--logo_left .eva-header__link:hover {
+      color: var(--eva-fg);
+    }
+
+
     /* Stacked: the logo alone on the top row, the menu centred on a hairline row beneath it. */
     .eva-header--stacked .eva-header__start {
       display: contents;
@@ -502,6 +548,13 @@
 
     .eva-header--stacked .eva-header__wordmark {
       font-size: 2.25rem;
+    }
+  }
+
+  @media screen and (min-width: 1200px) {
+    .eva-header__localization {
+      display: block;
+      margin-inline-end: 0.5rem;
     }
   }
 
@@ -569,6 +622,7 @@
       "info": "t:eva.info.header_layout",
       "options": [
         { "value": "inline", "label": "t:eva.options.header_inline" },
+        { "value": "logo_left", "label": "t:eva.options.header_logo_left" },
         { "value": "stacked", "label": "t:eva.options.header_stacked" }
       ],
       "default": "inline"
@@ -578,6 +632,13 @@
       "id": "show_search",
       "label": "t:eva.settings.show_search",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_localization",
+      "label": "t:eva.settings.show_localization",
+      "info": "t:eva.info.header_localization",
+      "default": false
     },
     {
       "type": "checkbox",

@@ -9,249 +9,188 @@
  */
 {
   "sections": {
+    "band": {
+      "type": "eva-text-band",
+      "settings": {
+        "heading": "Lingerie",
+        "text": "",
+        "size": "md",
+        "tracking": 50,
+        "color_scheme": "charcoal",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
     "hero": {
       "type": "eva-banner",
       "settings": {
-        "ratio_desktop": "16 / 9",
-        "ratio_mobile": "4 / 5",
-        "overlay_opacity": 20,
+        "image_mobile": "",
+        "ratio_desktop": "3 / 2",
+        "ratio_mobile": "3 / 2",
+        "overlay_opacity": 25,
         "media_text": "light",
         "color_scheme": "ivory",
         "content_position": "center",
-        "eyebrow": "The Silk Edit",
-        "heading": "Made to be seen, designed to be felt.",
-        "heading_size": "xl",
-        "text": "",
-        "button_label": "Shop the edit",
+        "eyebrow": "",
+        "heading": "Christmas Looks Better in EVA",
+        "heading_size": "lg",
+        "heading_upper": false,
+        "text": "<em>Unwrap Your Most Irresistible Self</em>",
+        "button_label": "SHOP THE HOLIDAY COLLECTION",
         "button_link": "shopify://collections/all",
-        "button_style": "outline"
-      },
-      "disabled": true
-    },
-    "signature": {
-      "type": "eva-marquee",
-      "settings": {
-        "items": "wear sexy, wear eva,      discover the new collection.",
-        "speed": 45,
-        "size": "md",
-        "italic": true,
-        "color_scheme": "ivory",
-        "padding_top": 28,
-        "padding_bottom": 28
-      },
-      "disabled": true
-    },
-    "categories": {
-      "type": "eva-category-tiles",
-      "blocks": {
-        "tile_bras": {
-          "type": "_eva-category-tile",
-          "settings": {
-            "collection": "",
-            "label": "Placeholder",
-            "link": ""
-          },
-          "blocks": {}
-        },
-        "tile_sets": {
-          "type": "_eva-category-tile",
-          "settings": {
-            "collection": "",
-            "label": "Sets",
-            "link": ""
-          },
-          "blocks": {}
-        },
-        "tile_bodysuits": {
-          "type": "_eva-category-tile",
-          "settings": {
-            "collection": "",
-            "label": "Bodysuits",
-            "link": ""
-          },
-          "blocks": {}
-        },
-        "tile_sleep": {
-          "type": "_eva-category-tile",
-          "settings": {
-            "collection": "",
-            "label": "Sleep & Lounge",
-            "link": ""
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "tile_bras",
-        "tile_sets",
-        "tile_bodysuits",
-        "tile_sleep"
-      ],
-      "settings": {
-        "layout": "arch",
-        "cta_label": "Shop now",
-        "heading": "Find your piece",
-        "hide_heading": false,
-        "tile_ratio": "5 / 7",
-        "color_scheme": "ivory",
-        "padding_top": 24,
-        "padding_bottom": 112
+        "button_label_2": "",
+        "button_link_2": "",
+        "button_style": "outline",
+        "priority": true
       }
     },
-    "best_sellers": {
+    "new_collection": {
       "type": "eva-banner",
       "settings": {
-        "ratio_desktop": "3 / 1",
-        "ratio_mobile": "4 / 5",
-        "overlay_opacity": 0,
-        "media_text": "dark",
+        "image_mobile": "",
+        "ratio_desktop": "18 / 7",
+        "ratio_mobile": "8 / 7",
+        "overlay_opacity": 25,
+        "media_text": "light",
         "color_scheme": "ivory",
         "content_position": "center",
-        "eyebrow": "Best sellers",
-        "heading": "The Eva Bodysuit",
-        "heading_size": "lg",
-        "text": "",
-        "button_label": "View collection",
-        "button_link": "shopify://collections/all",
-        "button_style": "outline"
-      },
-      "disabled": true
-    },
-    "silk_edit": {
-      "type": "eva-featured-collection",
-      "settings": {
-        "collection": "all",
         "eyebrow": "",
-        "heading": "The Silk Edit",
-        "link_label": "View all",
-        "products_to_show": 4,
-        "columns": "4",
-        "image_ratio": "3 / 4",
-        "show_secondary_image": false,
-        "color_scheme": "ivory",
-        "padding_top": 24,
-        "padding_bottom": 112
-      }
-    },
-    "fit_care": {
-      "type": "eva-media-text",
-      "settings": {
-        "image_position": "start",
-        "image_ratio": "5 / 4",
-        "color_scheme": "ivory",
-        "eyebrow": "Fit & care",
-        "heading": "Find your size in under a minute.",
-        "text": "<p>A simple guide to band, cup and body sizes, with measurements in cm and inches, so every order fits the first time.</p>",
-        "button_label": "Size guide",
-        "button_link": "",
-        "button_style": "outline",
-        "padding_top": 72,
-        "padding_bottom": 72
-      },
-      "disabled": true
-    },
-    "newsletter": {
-      "type": "eva-newsletter",
-      "settings": {
-        "heading": "Letters from Eva",
-        "text": "New pieces, private offers and notes on fit, about once a month.",
-        "placeholder": "Your email",
-        "button_label": "Subscribe",
-        "color_scheme": "ivory",
-        "padding_top": 128,
-        "padding_bottom": 128,
-        "style": "arch"
-      }
-    },
-    "ribbon": {
-      "type": "eva-ribbon",
-      "settings": {
-        "tone": 22,
-        "draw_on_scroll": true
-      }
-    },
-    "arch_hero": {
-      "type": "eva-arch-hero",
-      "settings": {
-        "heading": "Silk, lace & mesh lingerie",
-        "word_start": "Softly,",
-        "word_end": "boldly.",
-        "text": "Satin, lace and a single ribbon. Lingerie with a soft touch and a strong line.",
-        "button_label": "Shop the collection",
+        "heading": "",
+        "heading_size": "sm",
+        "heading_upper": false,
+        "text": "",
+        "button_label": "NEW COLLECTION",
         "button_link": "shopify://collections/all",
-        "color_scheme": "ivory",
-        "padding_top": 48,
-        "padding_bottom": 96
+        "button_label_2": "",
+        "button_link_2": "",
+        "button_style": "ghost",
+        "priority": false
       }
     },
-    "bodysuit": {
-      "type": "eva-media-text",
+    "bras_sets": {
+      "type": "eva-banner",
       "settings": {
-        "image_position": "start",
-        "image_ratio": "4 / 5",
-        "image_shape": "oval",
+        "image_mobile": "",
+        "ratio_desktop": "18 / 7",
+        "ratio_mobile": "8 / 7",
+        "overlay_opacity": 25,
+        "media_text": "light",
         "color_scheme": "ivory",
-        "eyebrow": "Signature",
-        "heading": "The Eva Bodysuit",
-        "text": "<p>Our signature piece. Wear it on its own, or complete the set.</p>",
-        "button_label": "Discover the bodysuit",
+        "content_position": "bottom",
+        "eyebrow": "",
+        "heading": "",
+        "heading_size": "sm",
+        "heading_upper": false,
+        "text": "",
+        "button_label": "Bras",
         "button_link": "shopify://collections/all",
-        "button_style": "outline",
-        "products_heading": "Complete the set",
-        "products": [],
-        "padding_top": 24,
-        "padding_bottom": 128
+        "button_label_2": "Sets",
+        "button_link_2": "shopify://collections/all",
+        "button_style": "ghost",
+        "priority": false
       }
     },
-    "notes": {
-      "type": "eva-notes",
-      "blocks": {
-        "note_fabric": {
-          "type": "note",
-          "settings": {
-            "text": "Silk, lace and mesh, chosen for how they feel first",
-            "link": ""
-          }
-        },
-        "note_fit": {
-          "type": "note",
-          "settings": {
-            "text": "A size guide in cm and inches for every style",
-            "link": ""
-          }
-        },
-        "note_offer": {
-          "type": "note",
-          "settings": {
-            "text": "10% off your first order when you join the list",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "note_fabric",
-        "note_fit",
-        "note_offer"
-      ],
+    "bodysuits_sleep": {
+      "type": "eva-banner",
       "settings": {
-        "heading": "Why Eva",
+        "image_mobile": "",
+        "ratio_desktop": "18 / 7",
+        "ratio_mobile": "8 / 7",
+        "overlay_opacity": 25,
+        "media_text": "light",
         "color_scheme": "ivory",
-        "padding_top": 24,
-        "padding_bottom": 24
+        "content_position": "bottom",
+        "eyebrow": "",
+        "heading": "",
+        "heading_size": "sm",
+        "heading_upper": false,
+        "text": "",
+        "button_label": "Bodysuits",
+        "button_link": "shopify://collections/all",
+        "button_label_2": "Sleep & Lounge",
+        "button_link_2": "shopify://collections/all",
+        "button_style": "ghost",
+        "priority": false
+      }
+    },
+    "collection_silk": {
+      "type": "eva-banner",
+      "settings": {
+        "image_mobile": "",
+        "ratio_desktop": "18 / 7",
+        "ratio_mobile": "8 / 7",
+        "overlay_opacity": 25,
+        "media_text": "light",
+        "color_scheme": "ivory",
+        "content_position": "center",
+        "eyebrow": "",
+        "heading": "",
+        "heading_size": "sm",
+        "heading_upper": false,
+        "text": "",
+        "button_label": "The Silk Edit",
+        "button_link": "shopify://collections/all",
+        "button_label_2": "",
+        "button_link_2": "",
+        "button_style": "ghost",
+        "priority": false
+      }
+    },
+    "collection_lace": {
+      "type": "eva-banner",
+      "settings": {
+        "image_mobile": "",
+        "ratio_desktop": "18 / 7",
+        "ratio_mobile": "8 / 7",
+        "overlay_opacity": 25,
+        "media_text": "light",
+        "color_scheme": "ivory",
+        "content_position": "center",
+        "eyebrow": "",
+        "heading": "",
+        "heading_size": "sm",
+        "heading_upper": false,
+        "text": "",
+        "button_label": "The Lace Edit",
+        "button_link": "shopify://collections/all",
+        "button_label_2": "",
+        "button_link_2": "",
+        "button_style": "ghost",
+        "priority": false
+      }
+    },
+    "collection_bridal": {
+      "type": "eva-banner",
+      "settings": {
+        "image_mobile": "",
+        "ratio_desktop": "18 / 7",
+        "ratio_mobile": "8 / 7",
+        "overlay_opacity": 25,
+        "media_text": "light",
+        "color_scheme": "ivory",
+        "content_position": "center",
+        "eyebrow": "",
+        "heading": "",
+        "heading_size": "sm",
+        "heading_upper": false,
+        "text": "",
+        "button_label": "The Bridal Edit",
+        "button_link": "shopify://collections/all",
+        "button_label_2": "",
+        "button_link_2": "",
+        "button_style": "ghost",
+        "priority": false
       }
     }
   },
   "order": [
-    "ribbon",
-    "arch_hero",
+    "band",
     "hero",
-    "signature",
-    "categories",
-    "silk_edit",
-    "bodysuit",
-    "best_sellers",
-    "notes",
-    "fit_care",
-    "newsletter"
+    "new_collection",
+    "bras_sets",
+    "bodysuits_sleep",
+    "collection_silk",
+    "collection_lace",
+    "collection_bridal"
   ]
 }

@@ -12,12 +12,13 @@
     "banner": {
       "type": "eva-collection-banner",
       "settings": {
-        "eyebrow": "Collection",
-        "show_description": true,
-        "show_image": true,
+        "eyebrow": "",
+        "show_description": false,
+        "show_image": false,
         "overlay_opacity": 30,
         "color_scheme": "ivory",
-        "media_text": "light"
+        "media_text": "light",
+        "content_align": "start"
       }
     },
     "main": {
@@ -25,7 +26,7 @@
       "settings": {
         "products_per_page": 24,
         "columns": "4",
-        "image_ratio": "3 / 4",
+        "image_ratio": "4 / 5",
         "colour_display": "swatches",
         "show_secondary_image": false,
         "pills_source": "none",

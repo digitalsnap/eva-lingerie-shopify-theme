@@ -14,10 +14,10 @@
     "page_background_color": "{{ settings.color_palette.background }}",
     "page_width": "narrow",
     "page_text_color": "{{ settings.color_palette.foreground }}",
-    "type_body_font": "jost_n3",
+    "type_body_font": "jost_n4",
     "type_subheading_font": "jost_n4",
-    "type_heading_font": "cormorant_n3",
-    "type_accent_font": "cormorant_i4",
+    "type_heading_font": "jost_n4",
+    "type_accent_font": "jost_i4",
     "type_size_paragraph": "14",
     "type_line_height_paragraph": "body-loose",
     "type_font_h1": "heading",
@@ -112,7 +112,8 @@
     "mobile_quick_add": false,
     "auto_open_cart_drawer": true,
     "eva_color_ivory": "#FFFFFF",
-    "eva_color_blush": "#F1E7E0"
+    "eva_color_blush": "#F1E7E0",
+    "eva_motion_reveal": true
   },
   "presets": {
     "Horizon": {

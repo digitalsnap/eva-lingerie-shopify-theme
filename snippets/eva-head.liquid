@@ -20,13 +20,12 @@
   {{ settings.type_heading_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
 {%- endunless -%}
 
-{%- unless settings.type_subheading_font.system? -%}
+{%- liquid
+  assign heading_font_url = settings.type_heading_font | font_url
+  assign subheading_font_url = settings.type_subheading_font | font_url
+-%}
+{%- unless settings.type_subheading_font.system? or subheading_font_url == heading_font_url -%}
   {{ settings.type_subheading_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
-{%- endunless -%}
-
-{%- comment -%} The homepage sets its hero words in the italic accent face, above the fold. {%- endcomment -%}
-{%- unless template.name != 'index' or settings.type_accent_font.system? -%}
-  {{ settings.type_accent_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
 {%- endunless -%}
 
 {{ 'eva-base.css' | asset_url | stylesheet_tag: preload: true }}
