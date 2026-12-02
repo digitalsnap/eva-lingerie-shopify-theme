@@ -46,10 +46,10 @@
         "care"
       ],
       "settings": {
-        "eyebrow_source": "collection",
-        "show_breadcrumbs": true,
+        "eyebrow_source": "vendor",
+        "show_breadcrumbs": false,
         "show_tax_note": true,
-        "media_ratio": "3 / 4",
+        "media_ratio": "2 / 3",
         "size_option_name": "Size",
         "size_guide_label": "Size guide",
         "info_text": "Ships in 7 to 14 working days · Free returns within 14 days",
@@ -57,7 +57,12 @@
         "show_dynamic_checkout": false,
         "color_scheme": "ivory",
         "padding_top": 24,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "gallery_layout": "grid",
+        "description_position": "top",
+        "option_style": "rounded",
+        "show_quantity": true,
+        "add_button_style": "outline"
       }
     },
     "complete_the_set": {

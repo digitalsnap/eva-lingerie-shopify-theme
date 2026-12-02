@@ -10,6 +10,8 @@
   @param {boolean} [show_secondary_image] - Show the second product image on hover. Defaults to false.
   @param {string} [colour_display] - 'names' (default) or 'swatches'.
   @param {number} [placeholder_index] - Picks the placeholder illustration (1-4) when `product` is blank.
+  @param {string} [card_style] - 'eva' (default) or 'simple' (a brand line under the title, a rounded badge
+    at the bottom, plainer type).
 
   @example
   {% render 'eva-product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
@@ -55,7 +57,7 @@
     endif
   -%}
 
-  <div class="eva-card{% if secondary_media != blank %} eva-card--has-secondary{% endif %}">
+  <div class="eva-card{% if secondary_media != blank %} eva-card--has-secondary{% endif %}{% if card_style == 'simple' %} eva-card--simple{% endif %}">
     <div class="eva-card__media eva-media">
       {%- if media != blank -%}
         {{
@@ -104,6 +106,10 @@
         {{- product.title | escape -}}
       </a>
     </h3>
+
+    {%- if card_style == 'simple' and product.vendor != blank -%}
+      <p class="eva-card__vendor">{{ product.vendor | escape }}</p>
+    {%- endif -%}
 
     {%- if colour_display == 'swatches' -%}
       {%- if colour_option != nil and colour_option.values.size > 1 -%}
@@ -300,5 +306,39 @@
 
   .eva-card__price-compare {
     color: var(--eva-muted, currentcolor);
+  }
+
+  /* Simple: plainer type, a small brand line, and a rounded badge at the bottom of the photo. */
+  .eva-card--simple .eva-card__title {
+    font-size: 0.9375rem;
+    letter-spacing: 0.02em;
+  }
+
+  .eva-card__vendor {
+    margin: 0;
+    font-size: 0.625rem;
+    line-height: 1.4;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--eva-fg, currentcolor) 75%, transparent);
+  }
+
+  .eva-card--simple .eva-card__price {
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
+  }
+
+  .eva-card--simple .eva-card__badge {
+    inset-block: auto 0.75rem;
+    padding: 0.3125rem 0.875rem;
+    border-radius: 999px;
+    background-color: var(--eva-charcoal);
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
   }
 {% endstylesheet %}

@@ -52,11 +52,16 @@ class EvaGallery extends HTMLElement {
   show(mediaId, behavior = 'smooth') {
     const slide = this.#slides.find((item) => item.dataset.mediaId === String(mediaId));
     if (!slide || !this.#track) return;
+    const motion = prefersReducedMotion() ? 'instant' : behavior;
 
-    this.#track.scrollTo({
-      left: slide.offsetLeft,
-      behavior: prefersReducedMotion() ? 'instant' : behavior,
-    });
+    // Grid layout (every photo on the page): bring the photo to the front, and into view if it is above.
+    if (getComputedStyle(this.#track).display === 'grid') {
+      if (slide !== this.#track.firstElementChild) this.#track.prepend(slide);
+      if (slide.getBoundingClientRect().top < 0) slide.scrollIntoView({ block: 'start', behavior: motion });
+      return;
+    }
+
+    this.#track.scrollTo({ left: slide.offsetLeft, behavior: motion });
   }
 
   /** @param {MouseEvent} event */
@@ -319,7 +324,8 @@ class EvaProductForm extends HTMLElement {
     const { CartLinesUpdateEvent, CartErrorEvent } = events;
 
     const formData = new FormData(form);
-    const quantity = Number(formData.get('quantity')) || 1;
+    const quantity = Math.max(1, Math.floor(Number(formData.get('quantity')) || 1));
+    if (formData.has('quantity')) formData.set('quantity', String(quantity));
     const sectionIds = [...document.querySelectorAll('eva-cart[data-section-id]')]
       .map((element) => (element instanceof HTMLElement ? element.dataset.sectionId : undefined))
       .filter(Boolean);
@@ -462,3 +468,15 @@ class EvaRecommendations extends HTMLElement {
 if (!customElements.get('eva-gallery')) customElements.define('eva-gallery', EvaGallery);
 if (!customElements.get('eva-product-form')) customElements.define('eva-product-form', EvaProductForm);
 if (!customElements.get('eva-recommendations')) customElements.define('eva-recommendations', EvaRecommendations);
+
+/* The quantity steps beside the product form's quantity field (never below 1). */
+document.addEventListener('click', (event) => {
+  const step = event.target instanceof Element ? event.target.closest('[data-quantity-step]') : null;
+  if (!(step instanceof HTMLButtonElement)) return;
+
+  const input = step.closest('.eva-product__quantity')?.querySelector('input[name="quantity"]');
+  if (!(input instanceof HTMLInputElement)) return;
+
+  input.value = String(Math.max(1, Math.floor(Number(input.value) || 1) + Number(step.dataset.quantityStep)));
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+});

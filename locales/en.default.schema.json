@@ -1425,7 +1425,15 @@
       "button_link_2": "Second button link",
       "show_instagram": "Show the Instagram link",
       "brand_image": "Brand image",
-      "content_alignment": "Content alignment"
+      "content_alignment": "Content alignment",
+      "card_style": "Product card style",
+      "toolbar_style": "Sort bar style",
+      "gallery_layout": "Photo layout",
+      "description_position": "Description position",
+      "option_style": "Option buttons",
+      "show_quantity": "Show quantity selector",
+      "add_button_style": "Add to bag button",
+      "title_size": "Title size"
     },
     "info": {
       "gold_text": "Antique gold fails contrast on ivory and blush, so small gold text there uses this darker tone.",
@@ -1536,7 +1544,18 @@
       "header_logo_left": "Logo first, menu beside it",
       "footer_columns": "Columns",
       "footer_brand": "Brand image and quick links",
-      "align_start": "Start"
+      "align_start": "Start",
+      "card_eva": "Eva",
+      "card_simple": "Simple, with brand and rounded badge",
+      "toolbar_chips": "Buttons",
+      "toolbar_plain": "Plain text with product count",
+      "gallery_slider": "Slider with thumbnails",
+      "gallery_grid": "All photos, two across",
+      "description_bottom": "Below the add button",
+      "description_top": "Under the title",
+      "option_square": "Square",
+      "option_rounded": "Rounded",
+      "dark": "Charcoal"
     }
   }
 }

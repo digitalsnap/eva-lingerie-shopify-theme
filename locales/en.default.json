@@ -464,7 +464,8 @@
       "accordion_empty": "{{ heading }} is hidden: add content, or a metafield value on this product.",
       "added_short": "Added",
       "value_sold_out": "sold out",
-      "choose_variant": "Options"
+      "choose_variant": "Options",
+      "quantity": "Quantity"
     },
     "cart": {
       "item_count": {

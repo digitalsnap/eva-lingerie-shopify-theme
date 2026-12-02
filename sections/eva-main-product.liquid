@@ -46,7 +46,7 @@
 ></script>
 
 <div
-  class="eva-product eva-section eva-scheme-{{ section.settings.color_scheme }}"
+  class="eva-product eva-product--gallery-{{ section.settings.gallery_layout }} eva-product--options-{{ section.settings.option_style }} eva-section eva-scheme-{{ section.settings.color_scheme }}"
   style="--eva-pt: {{ section.settings.padding_top }}px; --eva-pb: {{ section.settings.padding_bottom }}px; --eva-media-ratio: {{ section.settings.media_ratio }};"
 >
   <div class="eva-page">
@@ -64,6 +64,13 @@
         </ol>
       </nav>
     {%- endif -%}
+
+    {%- liquid
+      assign slide_sizes = '(min-width: 990px) 45vw, 100vw'
+      if section.settings.gallery_layout == 'grid' and product.media.size > 1
+        assign slide_sizes = '(min-width: 990px) 28vw, 100vw'
+      endif
+    -%}
 
     <div class="eva-product__grid">
       <eva-gallery
@@ -142,7 +149,7 @@
                         | image_url: width: 2000
                         | image_tag:
                           widths: '375, 550, 750, 1000, 1300, 1600, 2000',
-                          sizes: '(min-width: 990px) 45vw, 100vw',
+                          sizes: slide_sizes,
                           loading: 'eager',
                           fetchpriority: 'high',
                           preload: true,
@@ -154,7 +161,7 @@
                         | image_url: width: 2000
                         | image_tag:
                           widths: '375, 550, 750, 1000, 1300, 1600, 2000',
-                          sizes: '(min-width: 990px) 45vw, 100vw',
+                          sizes: slide_sizes,
                           loading: 'lazy',
                           alt: media_alt
                       }}
@@ -185,6 +192,10 @@
         {%- endif -%}
 
         <h1 class="eva-heading eva-product__title">{{ product.title | escape }}</h1>
+
+        {%- if section.settings.show_description and section.settings.description_position == 'top' and product.description != blank -%}
+          <div class="eva-body eva-rte eva-product__description eva-product__description--top">{{ product.description }}</div>
+        {%- endif -%}
 
         <eva-product-form
           class="eva-product__buy"
@@ -394,10 +405,49 @@
               </script>
             {%- endunless -%}
 
+            {%- if section.settings.show_quantity -%}
+              {%- assign quantity_id = 'EvaQuantity-' | append: section.id -%}
+              <div class="eva-product__quantity">
+                <label
+                  class="eva-option__legend"
+                  for="{{ quantity_id }}"
+                >
+                  {{- 'eva.product.quantity' | t -}}
+                </label>
+                <div class="eva-product__quantity-control">
+                  <button
+                    type="button"
+                    class="eva-product__quantity-step"
+                    data-quantity-step="-1"
+                    aria-label="{{ 'eva.cart.decrease' | t: title: product.title | escape }}"
+                  >
+                    &minus;
+                  </button>
+                  <input
+                    id="{{ quantity_id }}"
+                    class="eva-product__quantity-input"
+                    type="number"
+                    name="quantity"
+                    value="1"
+                    min="1"
+                    inputmode="numeric"
+                  >
+                  <button
+                    type="button"
+                    class="eva-product__quantity-step"
+                    data-quantity-step="1"
+                    aria-label="{{ 'eva.cart.increase' | t: title: product.title | escape }}"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            {%- endif -%}
+
             <button
               type="submit"
               name="add"
-              class="eva-button eva-button--primary eva-product__add"
+              class="eva-button eva-button--{{ section.settings.add_button_style }} eva-product__add"
               data-add-button
               {% unless selected_variant.available %}
                 disabled
@@ -434,7 +484,7 @@
           <p class="eva-caption eva-product__note">{{ section.settings.info_text | escape }}</p>
         {%- endif -%}
 
-        {%- if section.settings.show_description and product.description != blank -%}
+        {%- if section.settings.show_description and section.settings.description_position != 'top' and product.description != blank -%}
           <div class="eva-body eva-rte eva-product__description">{{ product.description }}</div>
         {%- endif -%}
 
@@ -796,7 +846,60 @@
   .eva-product__add:disabled {
     background-color: var(--eva-grey);
     border-color: var(--eva-grey);
+    color: var(--eva-ivory);
     cursor: not-allowed;
+  }
+
+  .eva-product__description.eva-product__description--top {
+    margin-block: 0.5rem 0.75rem;
+  }
+
+  /* Rounded: size and other text options as pills. */
+  .eva-product--options-rounded .eva-option__value:not(.eva-option__value--swatch) {
+    min-width: 3.25rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+  }
+
+  .eva-product__quantity {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .eva-product__quantity-control {
+    display: inline-flex;
+    align-items: stretch;
+    justify-self: start;
+    border: 1px solid var(--eva-charcoal);
+  }
+
+  .eva-product__quantity-step {
+    width: 2.875rem;
+    min-height: 2.875rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 1.125rem;
+    cursor: pointer;
+  }
+
+  /* Two classes, to win over the base stylesheet's white input background. */
+  .eva-product__quantity-control .eva-product__quantity-input {
+    width: 3.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.9375rem;
+    text-align: center;
+    -moz-appearance: textfield;
+  }
+
+  .eva-product__quantity-input::-webkit-inner-spin-button,
+  .eva-product__quantity-input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
   }
 
   .eva-product__add[aria-busy='true'] {
@@ -866,6 +969,35 @@
       position: sticky;
       inset-block-start: calc(var(--header-height, 0px) + 1.5rem);
     }
+
+    /* Grid: every photo, two across, beside the details. */
+    .eva-product--gallery-grid .eva-product__grid {
+      grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    }
+
+    .eva-product--gallery-grid .eva-gallery--has-thumbs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eva-product--gallery-grid .eva-gallery__thumbs {
+      display: none;
+    }
+
+    .eva-product--gallery-grid .eva-gallery__track {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+
+    .eva-product--gallery-grid .eva-gallery__slide {
+      scroll-margin-block-start: calc(var(--header-height, 0px) + 1rem);
+    }
+
+    .eva-product--gallery-grid .eva-gallery__slide:only-child {
+      grid-column: 1 / -1;
+    }
   }
 {% endstylesheet %}
 
@@ -896,6 +1028,52 @@
         { "value": "none", "label": "t:eva.options.none" }
       ],
       "default": "collection"
+    },
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "label": "t:eva.settings.gallery_layout",
+      "options": [
+        { "value": "slider", "label": "t:eva.options.gallery_slider" },
+        { "value": "grid", "label": "t:eva.options.gallery_grid" }
+      ],
+      "default": "slider"
+    },
+    {
+      "type": "select",
+      "id": "description_position",
+      "label": "t:eva.settings.description_position",
+      "options": [
+        { "value": "bottom", "label": "t:eva.options.description_bottom" },
+        { "value": "top", "label": "t:eva.options.description_top" }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "select",
+      "id": "option_style",
+      "label": "t:eva.settings.option_style",
+      "options": [
+        { "value": "square", "label": "t:eva.options.option_square" },
+        { "value": "rounded", "label": "t:eva.options.option_rounded" }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "t:eva.settings.show_quantity",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "add_button_style",
+      "label": "t:eva.settings.add_button_style",
+      "options": [
+        { "value": "primary", "label": "t:eva.options.primary_wine" },
+        { "value": "outline", "label": "t:eva.options.outline" }
+      ],
+      "default": "primary"
     },
     {
       "type": "checkbox",

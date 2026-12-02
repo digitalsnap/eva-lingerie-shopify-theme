@@ -487,6 +487,17 @@ summary::-webkit-details-marker {
   color: var(--eva-bg, var(--eva-ivory));
 }
 
+.eva-button--dark {
+  background-color: var(--eva-charcoal);
+  border-color: var(--eva-charcoal);
+  color: var(--eva-ivory);
+}
+
+.eva-button--dark:hover {
+  background-color: var(--eva-wine);
+  border-color: var(--eva-wine);
+}
+
 /* Thin outline in the text colour, sentence case; a second hairline appears on hover. */
 .eva-button--ghost {
   min-height: 2.8125rem;

@@ -58,7 +58,7 @@
   style="--eva-pt: {{ section.settings.padding_top }}px; --eva-pb: {{ section.settings.padding_bottom }}px; --eva-columns: {{ columns }}; --eva-card-ratio: {{ section.settings.image_ratio }};"
 >
   <div class="eva-page">
-    <div class="eva-collection__toolbar">
+    <div class="eva-collection__toolbar eva-collection__toolbar--{{ section.settings.toolbar_style }}">
       {%- if pill_parent != nil -%}
         <nav
           class="eva-collection__pills"
@@ -147,11 +147,19 @@
         show_filter: section.settings.enable_filtering,
         show_sort: section.settings.enable_sorting
       -%}
+
+      {%- if section.settings.toolbar_style == 'plain' -%}
+        <p class="eva-collection__count eva-collection__count--inline">
+          {{- 'eva.collection.product_count' | t: count: collection.products_count -}}
+        </p>
+      {%- endif -%}
     </div>
 
-    <p class="eva-collection__count eva-caption">
-      {{- 'eva.collection.product_count' | t: count: collection.products_count -}}
-    </p>
+    {%- unless section.settings.toolbar_style == 'plain' -%}
+      <p class="eva-collection__count eva-caption">
+        {{- 'eva.collection.product_count' | t: count: collection.products_count -}}
+      </p>
+    {%- endunless -%}
 
     {%- render 'eva-active-filters', results: collection, base_url: collection.url -%}
 
@@ -176,7 +184,8 @@
                 sizes: sizes,
                 loading: card_loading,
                 show_secondary_image: section.settings.show_secondary_image,
-                colour_display: section.settings.colour_display
+                colour_display: section.settings.colour_display,
+                card_style: section.settings.card_style
               -%}
             </li>
           {%- endfor -%}
@@ -308,6 +317,31 @@
     margin-block: 1.25rem 1rem;
   }
 
+  /* Plain: "Sort by" as text and the product count beside it, both at the end of the row. */
+  .eva-collection__toolbar--plain {
+    justify-content: flex-end;
+    column-gap: 2rem;
+    margin-block-end: 1.25rem;
+  }
+
+  .eva-collection__toolbar--plain .eva-facet-actions .eva-chip {
+    padding-inline: 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: color-mix(in srgb, var(--eva-fg) 85%, transparent);
+  }
+
+  .eva-collection__count--inline {
+    margin: 0;
+    font-size: 0.875rem;
+    color: color-mix(in srgb, var(--eva-fg) 75%, transparent);
+  }
+
   .eva-collection__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -394,6 +428,26 @@
         { "value": "names", "label": "t:eva.options.colour_names" }
       ],
       "default": "swatches"
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "t:eva.settings.card_style",
+      "options": [
+        { "value": "eva", "label": "t:eva.options.card_eva" },
+        { "value": "simple", "label": "t:eva.options.card_simple" }
+      ],
+      "default": "eva"
+    },
+    {
+      "type": "select",
+      "id": "toolbar_style",
+      "label": "t:eva.settings.toolbar_style",
+      "options": [
+        { "value": "chips", "label": "t:eva.options.toolbar_chips" },
+        { "value": "plain", "label": "t:eva.options.toolbar_plain" }
+      ],
+      "default": "chips"
     },
     {
       "type": "checkbox",

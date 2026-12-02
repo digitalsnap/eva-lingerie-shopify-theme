@@ -16,7 +16,8 @@
         "width": "narrow",
         "color_scheme": "ivory",
         "padding_top": 64,
-        "padding_bottom": 72
+        "padding_bottom": 72,
+        "title_size": "lg"
       }
     }
   },

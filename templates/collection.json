@@ -26,7 +26,7 @@
       "settings": {
         "products_per_page": 24,
         "columns": "4",
-        "image_ratio": "4 / 5",
+        "image_ratio": "2 / 3",
         "colour_display": "swatches",
         "show_secondary_image": false,
         "pills_source": "none",
@@ -36,7 +36,9 @@
         "enable_sorting": true,
         "color_scheme": "ivory",
         "padding_top": 32,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "toolbar_style": "plain",
+        "card_style": "simple"
       }
     },
     "newsletter": {

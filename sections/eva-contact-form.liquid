@@ -107,7 +107,7 @@
 
       <button
         type="submit"
-        class="eva-button eva-button--primary eva-form__submit"
+        class="eva-button eva-button--{{ section.settings.button_style }} eva-form__submit"
       >
         {{- 'eva.contact.send' | t -}}
       </button>
@@ -149,6 +149,16 @@
       "type": "richtext",
       "id": "text",
       "label": "t:eva.settings.text"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:eva.settings.button_style",
+      "options": [
+        { "value": "primary", "label": "t:eva.options.primary_wine" },
+        { "value": "dark", "label": "t:eva.options.dark" }
+      ],
+      "default": "primary"
     },
     {
       "type": "checkbox",

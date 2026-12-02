@@ -6,7 +6,7 @@
     {%- if section.settings.eyebrow != blank -%}
       <p class="eva-eyebrow">{{ section.settings.eyebrow | escape }}</p>
     {%- endif -%}
-    <h1 class="eva-heading eva-heading--md">{{ page.title | escape }}</h1>
+    <h1 class="eva-heading eva-heading--{{ section.settings.title_size }}">{{ page.title | escape }}</h1>
     {%- if page.content != blank -%}
       <div class="eva-body eva-rte eva-page-content__body">{{ page.content }}</div>
     {%- endif -%}
@@ -92,6 +92,16 @@
       "type": "text",
       "id": "eyebrow",
       "label": "t:eva.settings.eyebrow"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:eva.settings.title_size",
+      "options": [
+        { "value": "md", "label": "t:eva.options.medium" },
+        { "value": "lg", "label": "t:eva.options.large" }
+      ],
+      "default": "md"
     },
     {
       "type": "select",

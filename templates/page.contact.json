@@ -16,18 +16,20 @@
         "width": "narrow",
         "color_scheme": "ivory",
         "padding_top": 64,
-        "padding_bottom": 24
+        "padding_bottom": 24,
+        "title_size": "lg"
       }
     },
     "form": {
       "type": "eva-contact-form",
       "settings": {
-        "heading": "Write to us",
+        "heading": "",
         "text": "",
-        "show_phone": false,
+        "show_phone": true,
         "color_scheme": "ivory",
         "padding_top": 16,
-        "padding_bottom": 96
+        "padding_bottom": 96,
+        "button_style": "dark"
       }
     }
   },
