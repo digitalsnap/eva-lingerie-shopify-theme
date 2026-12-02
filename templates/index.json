@@ -24,7 +24,9 @@
     "hero": {
       "type": "eva-banner",
       "settings": {
-        "image_mobile": "",
+        "image": "shopify://shop_images/IMG_9861.png",
+        "image_mobile": "shopify://shop_images/IMG_9861.png",
+        "priority": true,
         "ratio_desktop": "3 / 2",
         "ratio_mobile": "3 / 2",
         "overlay_opacity": 25,
@@ -40,14 +42,13 @@
         "button_link": "shopify://collections/all",
         "button_label_2": "",
         "button_link_2": "",
-        "button_style": "outline",
-        "priority": true
+        "button_style": "outline"
       }
     },
     "new_collection": {
       "type": "eva-banner",
       "settings": {
-        "image_mobile": "",
+        "priority": false,
         "ratio_desktop": "18 / 7",
         "ratio_mobile": "8 / 7",
         "overlay_opacity": 25,
@@ -63,14 +64,13 @@
         "button_link": "shopify://collections/all",
         "button_label_2": "",
         "button_link_2": "",
-        "button_style": "ghost",
-        "priority": false
+        "button_style": "ghost"
       }
     },
     "bras_sets": {
       "type": "eva-banner",
       "settings": {
-        "image_mobile": "",
+        "priority": false,
         "ratio_desktop": "18 / 7",
         "ratio_mobile": "8 / 7",
         "overlay_opacity": 25,
@@ -86,14 +86,13 @@
         "button_link": "shopify://collections/all",
         "button_label_2": "Sets",
         "button_link_2": "shopify://collections/all",
-        "button_style": "ghost",
-        "priority": false
+        "button_style": "ghost"
       }
     },
     "bodysuits_sleep": {
       "type": "eva-banner",
       "settings": {
-        "image_mobile": "",
+        "priority": false,
         "ratio_desktop": "18 / 7",
         "ratio_mobile": "8 / 7",
         "overlay_opacity": 25,
@@ -109,14 +108,13 @@
         "button_link": "shopify://collections/all",
         "button_label_2": "Sleep & Lounge",
         "button_link_2": "shopify://collections/all",
-        "button_style": "ghost",
-        "priority": false
+        "button_style": "ghost"
       }
     },
     "collection_silk": {
       "type": "eva-banner",
       "settings": {
-        "image_mobile": "",
+        "priority": false,
         "ratio_desktop": "18 / 7",
         "ratio_mobile": "8 / 7",
         "overlay_opacity": 25,
@@ -132,14 +130,13 @@
         "button_link": "shopify://collections/all",
         "button_label_2": "",
         "button_link_2": "",
-        "button_style": "ghost",
-        "priority": false
+        "button_style": "ghost"
       }
     },
     "collection_lace": {
       "type": "eva-banner",
       "settings": {
-        "image_mobile": "",
+        "priority": false,
         "ratio_desktop": "18 / 7",
         "ratio_mobile": "8 / 7",
         "overlay_opacity": 25,
@@ -155,14 +152,13 @@
         "button_link": "shopify://collections/all",
         "button_label_2": "",
         "button_link_2": "",
-        "button_style": "ghost",
-        "priority": false
+        "button_style": "ghost"
       }
     },
     "collection_bridal": {
       "type": "eva-banner",
       "settings": {
-        "image_mobile": "",
+        "priority": false,
         "ratio_desktop": "18 / 7",
         "ratio_mobile": "8 / 7",
         "overlay_opacity": 25,
@@ -178,8 +174,7 @@
         "button_link": "shopify://collections/all",
         "button_label_2": "",
         "button_link_2": "",
-        "button_style": "ghost",
-        "priority": false
+        "button_style": "ghost"
       }
     }
   },
