@@ -12,9 +12,9 @@
     "band": {
       "type": "eva-text-band",
       "settings": {
-        "heading": "Lingerie",
+        "heading": "EVA LINGERIE",
         "text": "",
-        "size": "md",
+        "size": "sm",
         "tracking": 50,
         "color_scheme": "charcoal",
         "padding_top": 20,
