@@ -425,11 +425,23 @@
   .eva-header__wordmark {
     font-family: var(--font-heading--family);
     font-weight: var(--font-heading--weight);
-    font-size: 1.625rem;
+    font-size: 1.3125rem;
     line-height: 1;
     letter-spacing: 0.3em;
     margin-inline-end: -0.3em;
     text-transform: uppercase;
+  }
+
+  @media screen and (min-width: 750px) {
+    .eva-header__wordmark {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .eva-header__wordmark {
+      font-size: 1.625rem;
+    }
   }
 
   .eva-header__logo-image {

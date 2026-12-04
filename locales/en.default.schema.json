@@ -1433,7 +1433,9 @@
       "option_style": "Option buttons",
       "show_quantity": "Show quantity selector",
       "add_button_style": "Add to bag button",
-      "title_size": "Title size"
+      "title_size": "Title size",
+      "scroll_message": "Scroll the message",
+      "heading_font": "Heading font"
     },
     "info": {
       "gold_text": "Antique gold fails contrast on ivory and blush, so small gold text there uses this darker tone.",
@@ -1493,7 +1495,9 @@
       "button_2": "Shown next to the first button, for example over the second photo.",
       "show_instagram": "Uses the Instagram link from Theme settings. The message links there too when it has no link of its own.",
       "header_localization": "Shown on desktop when you sell to more than one country or in more than one language.",
-      "brand_image": "Shown above the logo. A wide image works well, such as four photos side by side."
+      "brand_image": "Shown above the logo. A wide image works well, such as four photos side by side.",
+      "scroll_message": "The message moves slowly across the bar on one line, with a pause button. It stays still for visitors who ask their device for less motion.",
+      "heading_font": "Accent sets the heading and text in the accent font from Theme settings > Typography, such as an italic serif, and keeps the heading on one line where it fits."
     },
     "options": {
       "ivory": "Ivory",
@@ -1538,6 +1542,8 @@
       "shape_oval": "Oval",
       "style_band": "Band",
       "style_arch": "Arch",
+      "font_heading": "Heading font",
+      "font_accent": "Accent font",
       "ghost": "Thin outline",
       "style_label": "Small capitals",
       "style_plain": "Plain",

@@ -7,7 +7,7 @@
 :root {
   --eva-gutter: clamp(1rem, 5.6vw, 4.5rem);
   --eva-page-max: 82.5rem;
-  --eva-header-height: 3.5rem;
+  --eva-header-height: 3.25rem;
   /* Shown behind images while they load: a whisper of warmth on the white page. */
   --eva-media-tint: color-mix(in srgb, var(--eva-blush) 55%, var(--eva-ivory));
   --eva-tracking-label: 0.22em;
@@ -15,6 +15,12 @@
   --eva-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --eva-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --eva-duration: 0.25s;
+}
+
+@media screen and (min-width: 750px) {
+  :root {
+    --eva-header-height: 3.75rem;
+  }
 }
 
 @media screen and (min-width: 990px) {

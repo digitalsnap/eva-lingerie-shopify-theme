@@ -8,6 +8,11 @@
   {%- assign brand_layout = true -%}
 {%- endif -%}
 
+{%- comment -%} A section may output its blocks only once, so both layouts share this. {%- endcomment -%}
+{%- capture footer_menus -%}
+  {% content_for 'blocks' %}
+{%- endcapture -%}
+
 <div
   class="eva-footer eva-footer--{{ section.settings.layout }} eva-section eva-scheme-{{ section.settings.color_scheme }}"
   style="--eva-pt: {{ section.settings.padding_top }}px; --eva-pb: {{ section.settings.padding_bottom }}px;"
@@ -44,7 +49,7 @@
           </a>
         </div>
         <div class="eva-footer__menus">
-          {% content_for 'blocks' %}
+          {{ footer_menus }}
         </div>
       </div>
 
@@ -123,7 +128,7 @@
       </div>
     {%- else -%}
       <div class="eva-footer__menus">
-        {% content_for 'blocks' %}
+        {{ footer_menus }}
       </div>
     {%- endif -%}
 

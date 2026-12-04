@@ -1,0 +1,46 @@
+{%- comment -%}
+  Browser-tab and home-screen icons.
+  A favicon chosen in Theme settings › Logo and favicon wins. Without one, the theme's own EVA label is
+  used: separate files per size, drawn so the letters stay sharp in a 16 or 32 px tab.
+{%- endcomment -%}
+{%- if settings.favicon != blank -%}
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="32x32"
+    href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+  >
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="192x192"
+    href="{{ settings.favicon | image_url: width: 192, height: 192 }}"
+  >
+  <link
+    rel="apple-touch-icon"
+    href="{{ settings.favicon | image_url: width: 180, height: 180 }}"
+  >
+{%- else -%}
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="16x16"
+    href="{{ 'eva-favicon-16.png' | asset_url }}"
+  >
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="32x32"
+    href="{{ 'eva-favicon-32.png' | asset_url }}"
+  >
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="192x192"
+    href="{{ 'eva-favicon-192.png' | asset_url }}"
+  >
+  <link
+    rel="apple-touch-icon"
+    href="{{ 'eva-favicon-180.png' | asset_url }}"
+  >
+{%- endif -%}

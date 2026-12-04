@@ -12,11 +12,46 @@
   elsif section.settings.show_instagram and link == blank and request.design_mode == false
     assign show_bar = false
   endif
+
+  # Scrolling: each half of the loop repeats the message until it is wider than a large screen
+  # (about 280 characters), at the same unhurried pace whatever the message's length.
+  assign scroll = section.settings.scroll
+  if scroll
+    assign message_chars = section.settings.text | size | plus: 8
+    assign repeats = 280.0 | divided_by: message_chars | ceil | at_least: 2 | at_most: 12
+    assign ticker_duration = repeats | times: message_chars | times: 0.22 | round: 1
+  endif
 -%}
 
+{%- if show_bar and scroll -%}
+  {%- capture ticker_items -%}
+    {%- for repeat in (1..repeats) -%}
+      <span
+        class="eva-announcement__item{% if repeat > 1 %} eva-announcement__repeat{% endif %}"
+        {% if repeat > 1 %}
+          aria-hidden="true"
+        {% endif %}
+      >
+        {{- section.settings.text | escape -}}
+      </span>
+      <span
+        class="eva-announcement__mark eva-announcement__repeat"
+        aria-hidden="true"
+      >
+        ✦
+      </span>
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
+
 {%- if show_bar -%}
-  <div class="eva-announcement eva-announcement--{{ section.settings.style }} eva-scheme-{{ section.settings.color_scheme }}">
-    <div class="eva-page eva-announcement__inner">
+  <div
+    class="eva-announcement eva-announcement--{{ section.settings.style }}{% if scroll %} eva-announcement--scroll{% endif %} eva-scheme-{{ section.settings.color_scheme }}"
+    {% if scroll %}
+      style="--eva-ticker-duration: {{ ticker_duration }}s;"
+    {% endif %}
+  >
+    <div class="{% unless scroll %}eva-page {% endunless %}eva-announcement__inner">
       {%- if instagram != blank -%}
         <a
           href="{{ instagram }}"
@@ -28,6 +63,46 @@
           {%- render 'eva-icon', icon: 'instagram' -%}
         </a>
       {%- endif -%}
+      {%- if scroll -%}
+        {%- comment -%} Screen readers hear the message once; the repeats only show while it moves. {%- endcomment -%}
+        <p class="eva-announcement__text eva-announcement__viewport">
+          {%- if link != blank -%}
+            <a
+              href="{{ link }}"
+              class="eva-announcement__link eva-announcement__track"
+              {% if link == instagram %}
+                rel="me noopener"
+                target="_blank"
+              {% endif %}
+            >
+          {%- else -%}
+            <span class="eva-announcement__track">
+          {%- endif -%}
+          <span class="eva-announcement__group">{{ ticker_items }}</span>
+          <span
+            class="eva-announcement__group eva-announcement__group--copy"
+            aria-hidden="true"
+          >
+            {{- ticker_items -}}
+          </span>
+          {%- if link != blank -%}
+            </a>
+          {%- else -%}
+            </span>
+          {%- endif -%}
+        </p>
+
+        <button
+          type="button"
+          class="eva-announcement__toggle"
+          data-eva-marquee-toggle
+          aria-label="{{ 'eva.marquee.pause' | t }}"
+          aria-pressed="false"
+        >
+          {%- render 'eva-icon', icon: 'pause', class: 'eva-announcement__icon-pause' -%}
+          {%- render 'eva-icon', icon: 'play', class: 'eva-announcement__icon-play' -%}
+        </button>
+      {%- else -%}
       <p class="eva-announcement__text">
         {%- if link != blank -%}
           <a
@@ -47,6 +122,7 @@
           {{- section.settings.text | escape -}}
         {%- endif -%}
       </p>
+      {%- endif -%}
     </div>
   </div>
 {%- endif -%}
@@ -120,6 +196,129 @@
     text-decoration: underline;
     text-underline-offset: 0.35em;
   }
+
+  /* Scrolling. At rest (motion off, or reduced motion asked for) the message shows once, centred. */
+  .eva-announcement--scroll .eva-announcement__inner {
+    padding-inline: var(--eva-gutter);
+  }
+
+  .eva-announcement__track {
+    display: block;
+  }
+
+  .eva-announcement__group--copy,
+  .eva-announcement__repeat {
+    display: none;
+  }
+
+  .eva-announcement__mark {
+    font-size: 0.5em;
+    vertical-align: 0.2em;
+    opacity: 0.55;
+  }
+
+  .eva-announcement__toggle {
+    display: none;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    opacity: 0.6;
+    cursor: pointer;
+  }
+
+  .eva-announcement__toggle:hover,
+  .eva-announcement__toggle:focus-visible {
+    opacity: 1;
+  }
+
+  .eva-announcement__toggle .eva-icon {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .eva-announcement.is-paused .eva-announcement__icon-pause,
+  .eva-announcement:not(.is-paused) .eva-announcement__icon-play {
+    display: none;
+  }
+
+  /* Moving: one line, edge to edge, fading out at both ends; pauses on hover, focus or the button. */
+  @keyframes eva-ticker {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  html.eva-motion .eva-announcement--scroll .eva-announcement__inner {
+    padding-inline: 0;
+  }
+
+  html.eva-motion .eva-announcement__viewport {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  html.eva-motion.eva-motion-ready .eva-announcement--scroll .eva-announcement__viewport {
+    margin-inline-end: 2.75rem;
+  }
+
+  html.eva-motion .eva-announcement--scroll .eva-announcement__inner:has(.eva-announcement__social) .eva-announcement__viewport {
+    margin-inline-start: 2.75rem;
+    padding-inline: 0;
+  }
+
+  html.eva-motion .eva-announcement__track {
+    display: flex;
+    width: max-content;
+    animation: eva-ticker var(--eva-ticker-duration, 60s) linear infinite;
+  }
+
+  html.eva-motion .eva-announcement__group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2.5rem;
+    padding-inline-end: 2.5rem;
+    white-space: nowrap;
+  }
+
+  html.eva-motion .eva-announcement__repeat {
+    display: inline;
+  }
+
+  html.eva-motion .eva-announcement:is(:hover, :focus-within, .is-paused) .eva-announcement__track {
+    animation-play-state: paused;
+  }
+
+  html.eva-motion.eva-motion-ready .eva-announcement__toggle {
+    display: inline-flex;
+  }
+
+  /* Phones and tablets: a slimmer bar on one line. */
+  @media screen and (max-width: 989px) {
+    .eva-announcement__text {
+      padding-block: 0.5rem;
+      font-size: 0.625rem;
+      letter-spacing: 0.16em;
+    }
+
+    .eva-announcement--plain .eva-announcement__text {
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    html.eva-motion .eva-announcement__group {
+      gap: 1.75rem;
+      padding-inline-end: 1.75rem;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -150,6 +349,13 @@
         { "value": "plain", "label": "t:eva.options.style_plain" }
       ],
       "default": "label"
+    },
+    {
+      "type": "checkbox",
+      "id": "scroll",
+      "label": "t:eva.settings.scroll_message",
+      "info": "t:eva.info.scroll_message",
+      "default": false
     },
     {
       "type": "checkbox",

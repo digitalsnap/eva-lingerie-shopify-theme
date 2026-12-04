@@ -50,7 +50,7 @@
 {%- endcapture -%}
 
 <div
-  class="eva-banner eva-scheme-{{ section.settings.color_scheme }}{% if image != blank or video != blank %} eva-on-media-{{ section.settings.media_text }}{% endif %}{% if ratio_desktop == 'screen' %} eva-banner--screen-desktop{% endif %}{% if ratio_mobile == 'screen' %} eva-banner--screen-mobile{% endif %}"
+  class="eva-banner eva-scheme-{{ section.settings.color_scheme }}{% if image != blank or video != blank %} eva-on-media-{{ section.settings.media_text }}{% endif %}{% if section.settings.heading_font == 'accent' %} eva-banner--accent{% endif %}{% if ratio_desktop == 'screen' %} eva-banner--screen-desktop{% endif %}{% if ratio_mobile == 'screen' %} eva-banner--screen-mobile{% endif %}"
   style="{{ banner_style | strip }}"
 >
   <div class="eva-banner__media{% if image_2 != blank %} eva-banner__media--pair{% endif %}">
@@ -194,7 +194,7 @@
               >
                 {{- word -}}
               </span>
-              {%- unless forloop.last %} {% endunless -%}
+              {%- unless forloop.last -%}{{ ' ' }}{%- endunless -%}
             {%- endfor -%}
           </{{ heading_tag }}>
         {%- elsif section.settings.heading != blank -%}
@@ -413,6 +413,72 @@
     max-inline-size: 32rem;
   }
 
+  /* Accent: heading and text in the accent font (an italic serif), the heading on one line where it fits,
+     and a wider, slower-paced button. */
+  .eva-banner--accent .eva-banner__inner {
+    gap: 0.625rem;
+    max-inline-size: 100%;
+  }
+
+  .eva-banner--accent .eva-banner__heading {
+    max-inline-size: none;
+    font-family: var(--font-accent--family);
+    font-style: var(--font-accent--style);
+    font-weight: var(--font-accent--weight);
+    line-height: 1.12;
+  }
+
+  .eva-banner--accent .eva-banner__heading em {
+    font-style: inherit;
+  }
+
+  .eva-banner--accent .eva-banner__text {
+    max-inline-size: none;
+    font-family: var(--font-accent--family);
+    font-style: var(--font-accent--style);
+    font-weight: var(--font-accent--weight);
+    font-size: clamp(0.9375rem, 0.7rem + 1.2vw, 1.875rem);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .eva-banner--accent .eva-banner__text em {
+    font-style: inherit;
+  }
+
+  .eva-banner--accent .eva-banner__buttons {
+    margin-block-start: clamp(0.625rem, 0.3rem + 1.2vw, 1.5rem);
+  }
+
+  .eva-banner--accent .eva-banner__button {
+    padding-inline: 1.5rem;
+    letter-spacing: 0.18em;
+  }
+
+  /* Phones: sized to the screen so a short headline stays on one line, as on larger screens, and the
+     photo stays in view; longer headlines wrap. */
+  @media screen and (max-width: 749px) {
+    .eva-banner--accent .eva-banner__heading {
+      font-size: min(6.6vw, 2.5rem);
+    }
+
+    .eva-banner--accent .eva-banner__button {
+      min-height: 2.75rem;
+      padding-inline: 1.25rem;
+      font-size: 0.6875rem;
+      letter-spacing: 0.16em;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .eva-banner--accent .eva-banner__button {
+      min-height: 3.25rem;
+      padding: 1rem 2.5rem;
+      font-size: 0.8125rem;
+      letter-spacing: 0.22em;
+    }
+  }
+
 
   @media screen and (min-width: 750px) {
     .eva-banner {
@@ -581,6 +647,17 @@
       "id": "heading_upper",
       "label": "t:eva.settings.heading_upper",
       "default": false
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "t:eva.settings.heading_font",
+      "info": "t:eva.info.heading_font",
+      "options": [
+        { "value": "heading", "label": "t:eva.options.font_heading" },
+        { "value": "accent", "label": "t:eva.options.font_accent" }
+      ],
+      "default": "heading"
     },
     {
       "type": "inline_richtext",

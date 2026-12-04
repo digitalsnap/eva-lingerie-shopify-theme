@@ -77,14 +77,14 @@ if (root.classList.contains('eva-reveal')) {
 }
 
 /*
- * Pause / play for scrolling text bands (sections/eva-marquee.liquid). Moving text that runs for
+ * Pause / play for scrolling text (sections/eva-marquee.liquid, eva-announcement-bar.liquid). Moving text that runs for
  * more than five seconds must be pausable (WCAG 2.2.2).
  */
 document.addEventListener('click', (event) => {
   const button = event.target instanceof Element ? event.target.closest('[data-eva-marquee-toggle]') : null;
   if (!(button instanceof HTMLButtonElement)) return;
 
-  const marquee = button.closest('.eva-marquee');
+  const marquee = button.closest('.eva-marquee, .eva-announcement');
   if (!marquee) return;
 
   // One constant label ("Pause moving text"); the pressed state says whether it is paused.

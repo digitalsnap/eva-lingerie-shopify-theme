@@ -60,6 +60,44 @@
     margin: 0;
     color: var(--eva-muted, currentcolor);
   }
+
+  /* Phones and tablets: smaller words, a little less spacing, and a slimmer band. */
+  @media screen and (max-width: 989px) {
+    .eva-text-band {
+      padding-block: calc(var(--eva-pt, 0px) * 0.45) calc(var(--eva-pb, 0px) * 0.45);
+    }
+
+    .eva-text-band__heading {
+      letter-spacing: calc(var(--eva-band-tracking, 0.5em) * 0.75);
+      margin-inline-end: calc(var(--eva-band-tracking, 0.5em) * -0.75);
+    }
+
+    .eva-text-band__heading--sm {
+      font-size: 0.875rem;
+    }
+
+    .eva-text-band__heading--md {
+      font-size: 1.0625rem;
+    }
+
+    .eva-text-band__heading--lg {
+      font-size: 1.375rem;
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .eva-text-band__heading--sm {
+      font-size: 1rem;
+    }
+
+    .eva-text-band__heading--md {
+      font-size: 1.25rem;
+    }
+
+    .eva-text-band__heading--lg {
+      font-size: 1.625rem;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}

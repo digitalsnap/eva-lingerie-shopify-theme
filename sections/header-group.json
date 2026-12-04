@@ -41,7 +41,8 @@
         "link": "",
         "style": "label",
         "show_instagram": false,
-        "color_scheme": "blush"
+        "color_scheme": "blush",
+        "scroll": true
       }
     }
   },
