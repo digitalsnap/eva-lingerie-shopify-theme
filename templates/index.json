@@ -124,9 +124,11 @@
     "collection_silk": {
       "type": "eva-banner",
       "settings": {
+        "image": "shopify://shop_images/IMG_9958.png",
+        "image_mobile": "shopify://shop_images/IMG_9958.png",
         "priority": false,
-        "ratio_desktop": "18 / 7",
-        "ratio_mobile": "8 / 7",
+        "ratio_desktop": "3 / 2",
+        "ratio_mobile": "3 / 2",
         "overlay_opacity": 25,
         "media_text": "light",
         "color_scheme": "ivory",
