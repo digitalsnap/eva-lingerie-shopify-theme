@@ -24,8 +24,8 @@
     "hero": {
       "type": "eva-banner",
       "settings": {
-        "image": "shopify://shop_images/IMG_9861.png",
-        "image_mobile": "shopify://shop_images/IMG_9861.png",
+        "image": "shopify://shop_images/IMG_9940.png",
+        "image_mobile": "shopify://shop_images/IMG_9940.png",
         "priority": true,
         "ratio_desktop": "3 / 2",
         "ratio_mobile": "3 / 2",
@@ -49,9 +49,11 @@
     "new_collection": {
       "type": "eva-banner",
       "settings": {
+        "image": "shopify://shop_images/IMG_9941.png",
+        "image_mobile": "shopify://shop_images/IMG_9941.png",
         "priority": false,
-        "ratio_desktop": "18 / 7",
-        "ratio_mobile": "8 / 7",
+        "ratio_desktop": "3 / 2",
+        "ratio_mobile": "3 / 2",
         "overlay_opacity": 25,
         "media_text": "light",
         "color_scheme": "ivory",
@@ -60,8 +62,9 @@
         "heading": "",
         "heading_size": "sm",
         "heading_upper": false,
+        "heading_font": "heading",
         "text": "",
-        "button_label": "NEW COLLECTION",
+        "button_label": "NEW ARRIVALS",
         "button_link": "shopify://collections/all",
         "button_label_2": "",
         "button_link_2": "",
@@ -71,53 +74,11 @@
     "bras_sets": {
       "type": "eva-banner",
       "settings": {
+        "image": "shopify://shop_images/IMG_9943.png",
+        "image_mobile": "shopify://shop_images/IMG_9943.png",
         "priority": false,
-        "ratio_desktop": "18 / 7",
-        "ratio_mobile": "8 / 7",
-        "overlay_opacity": 25,
-        "media_text": "light",
-        "color_scheme": "ivory",
-        "content_position": "bottom",
-        "eyebrow": "",
-        "heading": "",
-        "heading_size": "sm",
-        "heading_upper": false,
-        "text": "",
-        "button_label": "Bras",
-        "button_link": "shopify://collections/all",
-        "button_label_2": "Sets",
-        "button_link_2": "shopify://collections/all",
-        "button_style": "ghost"
-      }
-    },
-    "bodysuits_sleep": {
-      "type": "eva-banner",
-      "settings": {
-        "priority": false,
-        "ratio_desktop": "18 / 7",
-        "ratio_mobile": "8 / 7",
-        "overlay_opacity": 25,
-        "media_text": "light",
-        "color_scheme": "ivory",
-        "content_position": "bottom",
-        "eyebrow": "",
-        "heading": "",
-        "heading_size": "sm",
-        "heading_upper": false,
-        "text": "",
-        "button_label": "Bodysuits",
-        "button_link": "shopify://collections/all",
-        "button_label_2": "Sleep & Lounge",
-        "button_link_2": "shopify://collections/all",
-        "button_style": "ghost"
-      }
-    },
-    "collection_silk": {
-      "type": "eva-banner",
-      "settings": {
-        "priority": false,
-        "ratio_desktop": "18 / 7",
-        "ratio_mobile": "8 / 7",
+        "ratio_desktop": "3 / 2",
+        "ratio_mobile": "3 / 2",
         "overlay_opacity": 25,
         "media_text": "light",
         "color_scheme": "ivory",
@@ -126,8 +87,59 @@
         "heading": "",
         "heading_size": "sm",
         "heading_upper": false,
+        "heading_font": "heading",
         "text": "",
-        "button_label": "The Silk Edit",
+        "button_label": "FEMME FATALE",
+        "button_link": "shopify://collections/all",
+        "button_label_2": "",
+        "button_link_2": "shopify://collections/all",
+        "button_style": "ghost"
+      }
+    },
+    "bodysuits_sleep": {
+      "type": "eva-banner",
+      "settings": {
+        "image": "shopify://shop_images/IMG_9960.png",
+        "image_mobile": "shopify://shop_images/IMG_9960.png",
+        "priority": false,
+        "ratio_desktop": "3 / 2",
+        "ratio_mobile": "3 / 2",
+        "overlay_opacity": 25,
+        "media_text": "light",
+        "color_scheme": "ivory",
+        "content_position": "center",
+        "eyebrow": "",
+        "heading": "",
+        "heading_size": "sm",
+        "heading_upper": false,
+        "heading_font": "heading",
+        "text": "",
+        "button_label": "CLEAN GIRL",
+        "button_link": "shopify://collections/all",
+        "button_label_2": "",
+        "button_link_2": "shopify://collections/all",
+        "button_style": "ghost"
+      }
+    },
+    "collection_silk": {
+      "type": "eva-banner",
+      "settings": {
+        "image": "shopify://shop_images/IMG_9958.png",
+        "image_mobile": "shopify://shop_images/IMG_9958.png",
+        "priority": false,
+        "ratio_desktop": "3 / 2",
+        "ratio_mobile": "3 / 2",
+        "overlay_opacity": 25,
+        "media_text": "light",
+        "color_scheme": "ivory",
+        "content_position": "center",
+        "eyebrow": "",
+        "heading": "",
+        "heading_size": "sm",
+        "heading_upper": false,
+        "heading_font": "heading",
+        "text": "",
+        "button_label": "BALANCE",
         "button_link": "shopify://collections/all",
         "button_label_2": "",
         "button_link_2": "",
@@ -137,9 +149,11 @@
     "collection_lace": {
       "type": "eva-banner",
       "settings": {
+        "image": "shopify://shop_images/IMG_9942.png",
+        "image_mobile": "shopify://shop_images/IMG_9942.png",
         "priority": false,
-        "ratio_desktop": "18 / 7",
-        "ratio_mobile": "8 / 7",
+        "ratio_desktop": "3 / 2",
+        "ratio_mobile": "3 / 2",
         "overlay_opacity": 25,
         "media_text": "light",
         "color_scheme": "ivory",
@@ -148,34 +162,27 @@
         "heading": "",
         "heading_size": "sm",
         "heading_upper": false,
+        "heading_font": "heading",
         "text": "",
-        "button_label": "The Lace Edit",
+        "button_label": "SWIMWEAR",
         "button_link": "shopify://collections/all",
         "button_label_2": "",
         "button_link_2": "",
         "button_style": "ghost"
       }
     },
-    "collection_bridal": {
-      "type": "eva-banner",
+    "eva_newsletter_fcBQQV": {
+      "type": "eva-newsletter",
+      "name": "t:eva.sections.newsletter",
       "settings": {
-        "priority": false,
-        "ratio_desktop": "18 / 7",
-        "ratio_mobile": "8 / 7",
-        "overlay_opacity": 25,
-        "media_text": "light",
+        "heading": "Newsletter",
+        "text": "Early access to new drops and private offers.",
+        "placeholder": "Your email",
+        "button_label": "Subscribe",
+        "style": "band",
         "color_scheme": "ivory",
-        "content_position": "center",
-        "eyebrow": "",
-        "heading": "",
-        "heading_size": "sm",
-        "heading_upper": false,
-        "text": "",
-        "button_label": "The Bridal Edit",
-        "button_link": "shopify://collections/all",
-        "button_label_2": "",
-        "button_link_2": "",
-        "button_style": "ghost"
+        "padding_top": 88,
+        "padding_bottom": 88
       }
     }
   },
@@ -187,6 +194,6 @@
     "bodysuits_sleep",
     "collection_silk",
     "collection_lace",
-    "collection_bridal"
+    "eva_newsletter_fcBQQV"
   ]
 }
