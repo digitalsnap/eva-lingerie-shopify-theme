@@ -161,27 +161,18 @@
         "button_style": "ghost"
       }
     },
-    "collection_bridal": {
-      "type": "eva-banner",
+    "eva_newsletter_fcBQQV": {
+      "type": "eva-newsletter",
+      "name": "t:eva.sections.newsletter",
       "settings": {
-        "priority": false,
-        "ratio_desktop": "18 / 7",
-        "ratio_mobile": "8 / 7",
-        "overlay_opacity": 25,
-        "media_text": "light",
+        "heading": "Newsletter",
+        "text": "Early access to new drops and private offers.",
+        "placeholder": "Your email",
+        "button_label": "Subscribe",
+        "style": "band",
         "color_scheme": "ivory",
-        "content_position": "center",
-        "eyebrow": "",
-        "heading": "",
-        "heading_size": "sm",
-        "heading_upper": false,
-        "heading_font": "heading",
-        "text": "",
-        "button_label": "The Bridal Edit",
-        "button_link": "shopify://collections/all",
-        "button_label_2": "",
-        "button_link_2": "",
-        "button_style": "ghost"
+        "padding_top": 88,
+        "padding_bottom": 88
       }
     }
   },
@@ -193,6 +184,6 @@
     "bodysuits_sleep",
     "collection_silk",
     "collection_lace",
-    "collection_bridal"
+    "eva_newsletter_fcBQQV"
   ]
 }
