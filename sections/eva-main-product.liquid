@@ -525,8 +525,13 @@
   </dialog-component>
 {%- endif -%}
 
-{%- comment -%} Product (or ProductGroup with variants) markup maintained by Shopify, plus the breadcrumb trail. {%- endcomment -%}
-{{ product | structured_data }}
+{%- comment -%}
+  Product (or ProductGroup with variants) markup maintained by Shopify, plus the breadcrumb trail.
+  The filter returns bare JSON, so it needs its own script tag or it prints on the page.
+{%- endcomment -%}
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
 
 <script type="application/ld+json">
   {

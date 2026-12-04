@@ -184,8 +184,13 @@
   </div>
 </div>
 
-{%- comment -%} Article markup maintained by Shopify, plus the breadcrumb trail. {%- endcomment -%}
-{{ article | structured_data }}
+{%- comment -%}
+  Article markup maintained by Shopify, plus the breadcrumb trail.
+  The filter returns bare JSON, so it needs its own script tag or it prints on the page.
+{%- endcomment -%}
+<script type="application/ld+json">
+  {{ article | structured_data }}
+</script>
 
 <script type="application/ld+json">
   {
