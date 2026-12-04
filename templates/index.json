@@ -99,8 +99,8 @@
     "bodysuits_sleep": {
       "type": "eva-banner",
       "settings": {
-        "image": "shopify://shop_images/IMG_9940.png",
-        "image_mobile": "shopify://shop_images/IMG_9940.png",
+        "image": "shopify://shop_images/IMG_9960.png",
+        "image_mobile": "shopify://shop_images/IMG_9960.png",
         "priority": false,
         "ratio_desktop": "3 / 2",
         "ratio_mobile": "3 / 2",
