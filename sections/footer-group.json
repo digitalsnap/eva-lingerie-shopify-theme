@@ -14,6 +14,15 @@
     "eva_footer_PG7iXe": {
       "type": "eva-footer",
       "blocks": {
+        "eva_footer_text_xyTR8d": {
+          "type": "_eva-footer-text",
+          "name": "t:eva.blocks.footer_text",
+          "settings": {
+            "heading": "EVA Lingerie",
+            "text": "<p>The art of being a woman.</p>"
+          },
+          "blocks": {}
+        },
         "eva_footer_menu_QVRWmR": {
           "type": "_eva-footer-menu",
           "settings": {
@@ -30,19 +39,21 @@
           },
           "blocks": {}
         },
-        "eva_footer_menu_tBGDrF": {
-          "type": "_eva-footer-menu",
+        "eva_footer_text_Rwz37k": {
+          "type": "_eva-footer-text",
+          "name": "t:eva.blocks.footer_text",
           "settings": {
-            "heading": "Legal",
-            "menu": ""
+            "heading": "Contact Us",
+            "text": "<p>Email: evalingerie012@gmail.com<br/>Phone: TBD</p><p>Location: TBD</p>"
           },
           "blocks": {}
         }
       },
       "block_order": [
+        "eva_footer_text_xyTR8d",
         "eva_footer_menu_QVRWmR",
         "eva_footer_menu_dHVVwR",
-        "eva_footer_menu_tBGDrF"
+        "eva_footer_text_Rwz37k"
       ],
       "name": "t:eva.sections.footer",
       "settings": {
