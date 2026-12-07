@@ -19,7 +19,8 @@
             "metafield": "custom.fit_fabric",
             "content": "",
             "open": true
-          }
+          },
+          "blocks": {}
         },
         "shipping_returns": {
           "type": "_eva-product-accordion",
@@ -28,7 +29,8 @@
             "metafield": "",
             "content": "<p>Ships in 7 to 14 working days to Europe, the US and the UAE. Free returns within 14 days.</p>",
             "open": false
-          }
+          },
+          "blocks": {}
         },
         "care": {
           "type": "_eva-product-accordion",
@@ -37,7 +39,8 @@
             "metafield": "custom.care",
             "content": "",
             "open": false
-          }
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -47,22 +50,23 @@
       ],
       "settings": {
         "eyebrow_source": "vendor",
-        "show_breadcrumbs": false,
-        "show_tax_note": true,
-        "media_ratio": "2 / 3",
-        "size_option_name": "Size",
-        "size_guide_label": "Size guide",
-        "info_text": "Ships in 7 to 14 working days · Free returns within 14 days",
-        "show_description": true,
-        "show_dynamic_checkout": false,
-        "color_scheme": "ivory",
-        "padding_top": 24,
-        "padding_bottom": 64,
         "gallery_layout": "grid",
         "description_position": "top",
         "option_style": "rounded",
         "show_quantity": true,
-        "add_button_style": "outline"
+        "add_button_style": "outline",
+        "show_breadcrumbs": false,
+        "show_tax_note": true,
+        "media_ratio": "2 / 3",
+        "size_option_name": "Size",
+        "size_guide_page": "",
+        "size_guide_label": "Size guide",
+        "info_text": "",
+        "show_description": true,
+        "show_dynamic_checkout": false,
+        "color_scheme": "ivory",
+        "padding_top": 24,
+        "padding_bottom": 64
       }
     },
     "complete_the_set": {

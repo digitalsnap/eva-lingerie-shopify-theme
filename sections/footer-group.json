@@ -11,57 +11,62 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
-    "footer": {
+    "eva_footer_PG7iXe": {
       "type": "eva-footer",
       "blocks": {
-        "menu_quick_links": {
+        "eva_footer_menu_KqDHM4": {
           "type": "_eva-footer-menu",
           "settings": {
-            "heading": "Quick links",
-            "menu": "footer"
-          }
+            "heading": "Shop",
+            "menu": ""
+          },
+          "blocks": {}
+        },
+        "eva_footer_menu_QVRWmR": {
+          "type": "_eva-footer-menu",
+          "settings": {
+            "heading": "Account",
+            "menu": ""
+          },
+          "blocks": {}
+        },
+        "eva_footer_menu_dHVVwR": {
+          "type": "_eva-footer-menu",
+          "settings": {
+            "heading": "Information",
+            "menu": ""
+          },
+          "blocks": {}
+        },
+        "eva_footer_menu_tBGDrF": {
+          "type": "_eva-footer-menu",
+          "settings": {
+            "heading": "Legal",
+            "menu": ""
+          },
+          "blocks": {}
         }
       },
       "block_order": [
-        "menu_quick_links"
+        "eva_footer_menu_KqDHM4",
+        "eva_footer_menu_QVRWmR",
+        "eva_footer_menu_dHVVwR",
+        "eva_footer_menu_tBGDrF"
       ],
+      "name": "t:eva.sections.footer",
       "settings": {
-        "show_localization": false,
+        "layout": "columns",
+        "show_newsletter": true,
+        "newsletter_text": "Join the list for new pieces and private offers.",
+        "show_localization": true,
         "show_payment_icons": true,
         "color_scheme": "ivory",
-        "padding_top": 48,
-        "padding_bottom": 32,
-        "layout": "brand",
-        "show_newsletter": true,
-        "newsletter_text": "Join the list for new pieces and private offers."
-      }
-    },
-    "welcome_offer": {
-      "type": "eva-welcome-offer",
-      "settings": {
-        "enabled": true,
-        "discount_code": "WELCOME10",
-        "eyebrow": "Welcome to Eva",
-        "heading": "Enjoy 10% off your first order",
-        "text": "Join the list for early access to new drops and private offers.",
-        "placeholder": "Your email",
-        "button_label": "Unlock my 10%",
-        "consent": "By signing up you agree to receive marketing emails from Eva Lingerie. Unsubscribe at any time.",
-        "one_tap": true,
-        "one_tap_label": "Unlock without signing up",
-        "success_heading": "Your 10% is unlocked",
-        "success_text": "Use this code at checkout on your first order.",
-        "delay": 8,
-        "auto_open_mobile": false,
-        "show_teaser": true,
-        "teaser_label": "Unlock 10% off",
-        "dismiss_days": 14,
-        "hide_for_customers": true
+        "padding_top": 64,
+        "padding_bottom": 40
       }
     }
   },
   "order": [
-    "footer",
-    "welcome_offer"
+    "eva_footer_PG7iXe"
   ]
 }
