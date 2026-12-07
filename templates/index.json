@@ -65,7 +65,7 @@
         "heading_font": "heading",
         "text": "",
         "button_label": "NEW ARRIVALS",
-        "button_link": "shopify://collections/all",
+        "button_link": "shopify://collections/new-arrivals",
         "button_label_2": "",
         "button_link_2": "",
         "button_style": "ghost"
@@ -90,7 +90,7 @@
         "heading_font": "heading",
         "text": "",
         "button_label": "FEMME FATALE",
-        "button_link": "shopify://collections/all",
+        "button_link": "shopify://collections/femme-fatale",
         "button_label_2": "",
         "button_link_2": "shopify://collections/all",
         "button_style": "ghost"
@@ -115,7 +115,7 @@
         "heading_font": "heading",
         "text": "",
         "button_label": "CLEAN GIRL",
-        "button_link": "shopify://collections/all",
+        "button_link": "shopify://collections/clean-girl",
         "button_label_2": "",
         "button_link_2": "shopify://collections/all",
         "button_style": "ghost"
@@ -140,7 +140,7 @@
         "heading_font": "heading",
         "text": "",
         "button_label": "BALANCE",
-        "button_link": "shopify://collections/all",
+        "button_link": "shopify://collections/balance",
         "button_label_2": "",
         "button_link_2": "",
         "button_style": "ghost"
@@ -165,7 +165,7 @@
         "heading_font": "heading",
         "text": "",
         "button_label": "SWIMWEAR",
-        "button_link": "shopify://collections/all",
+        "button_link": "shopify://collections/swimwear",
         "button_label_2": "",
         "button_link_2": "",
         "button_style": "ghost"
