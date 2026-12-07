@@ -14,14 +14,6 @@
     "eva_footer_PG7iXe": {
       "type": "eva-footer",
       "blocks": {
-        "eva_footer_menu_KqDHM4": {
-          "type": "_eva-footer-menu",
-          "settings": {
-            "heading": "Shop",
-            "menu": ""
-          },
-          "blocks": {}
-        },
         "eva_footer_menu_QVRWmR": {
           "type": "_eva-footer-menu",
           "settings": {
@@ -48,7 +40,6 @@
         }
       },
       "block_order": [
-        "eva_footer_menu_KqDHM4",
         "eva_footer_menu_QVRWmR",
         "eva_footer_menu_dHVVwR",
         "eva_footer_menu_tBGDrF"
