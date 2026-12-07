@@ -25,9 +25,9 @@
         "shipping_returns": {
           "type": "_eva-product-accordion",
           "settings": {
-            "heading": "Shipping & returns",
+            "heading": "",
             "metafield": "",
-            "content": "<p>Ships in 7 to 14 working days to Europe, the US and the UAE. Free returns within 14 days.</p>",
+            "content": "",
             "open": false
           },
           "blocks": {}
