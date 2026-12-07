@@ -1,0 +1,119 @@
+{%- doc -%}
+  One footer image column: an optional heading and an image at a set width, optionally linked,
+  for example a brand photo or a certification badge. Used by sections/eva-footer.liquid.
+{%- enddoc -%}
+
+{%- liquid
+  assign heading = block.settings.heading
+  assign image = block.settings.image
+  assign link = block.settings.link
+  assign image_width = block.settings.image_width
+  assign image_sizes = image_width | append: 'px'
+
+  # A linked image names the link, so it falls back to the heading when it has no alt text.
+  assign image_alt = image.alt | default: ''
+  if link != blank and image_alt == blank
+    assign image_alt = heading | default: ''
+  endif
+-%}
+
+{%- if image != blank or request.design_mode -%}
+  <div
+    class="eva-footer__block eva-footer__image-block"
+    style="--eva-footer-image-width: {{ image_width }}px;"
+    {{ block.shopify_attributes }}
+  >
+    {%- if heading != blank -%}
+      <h2 class="eva-footer__heading">{{ heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- capture image_markup -%}
+      {%- if image != blank -%}
+        {{
+          image
+          | image_url: width: 960
+          | image_tag:
+            widths: '160, 240, 320, 480, 640, 960',
+            sizes: image_sizes,
+            loading: 'lazy',
+            alt: image_alt,
+            class: 'eva-footer__image'
+        }}
+      {%- else -%}
+        {{- 'image' | placeholder_svg_tag: 'eva-footer__image eva-footer__image--placeholder eva-placeholder' -}}
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {%- if link != blank -%}
+      <a
+        href="{{ link }}"
+        class="eva-footer__image-link"
+      >
+        {{- image_markup -}}
+      </a>
+    {%- else -%}
+      {{- image_markup -}}
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .eva-footer__image-link {
+    display: inline-block;
+    max-inline-size: 100%;
+    vertical-align: top;
+    color: inherit;
+  }
+
+  .eva-footer__image {
+    display: inline-block;
+    vertical-align: top;
+    inline-size: var(--eva-footer-image-width, 15rem);
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  .eva-footer__image--placeholder {
+    aspect-ratio: 1;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:eva.blocks.footer_image",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:eva.settings.heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:eva.settings.image",
+      "info": "t:eva.info.footer_image"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "t:eva.settings.image_width",
+      "min": 40,
+      "max": 480,
+      "step": 8,
+      "unit": "px",
+      "default": 240
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:eva.settings.link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:eva.blocks.footer_image"
+    }
+  ]
+}
+{% endschema %}

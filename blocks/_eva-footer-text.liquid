@@ -1,0 +1,66 @@
+{%- doc -%}
+  One footer text column: an optional heading and a short rich text, for example a few words
+  about the brand or how to get in touch. Used by sections/eva-footer.liquid.
+{%- enddoc -%}
+
+{%- liquid
+  assign heading = block.settings.heading
+  assign text = block.settings.text
+-%}
+
+{%- if heading != blank or text != blank or request.design_mode -%}
+  <div
+    class="eva-footer__block eva-footer__text"
+    {{ block.shopify_attributes }}
+  >
+    {%- if heading != blank -%}
+      <h2 class="eva-footer__heading">{{ heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if text != blank -%}
+      <div class="eva-body eva-rte eva-footer__text-body">{{ text }}</div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .eva-footer__text {
+    max-inline-size: 24rem;
+  }
+
+  .eva-footer__text-body a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .eva-footer--brand .eva-footer__text-body {
+    color: color-mix(in srgb, var(--eva-fg) 75%, transparent);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:eva.blocks.footer_text",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:eva.settings.heading",
+      "default": "About us"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:eva.settings.text",
+      "default": "<p>Share a few words about Eva, your delivery promise or how to reach you.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:eva.blocks.footer_text"
+    }
+  ]
+}
+{% endschema %}

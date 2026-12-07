@@ -1275,6 +1275,8 @@
     },
     "blocks": {
       "footer_menu": "Footer menu",
+      "footer_text": "Footer text",
+      "footer_image": "Footer image",
       "category_tile": "Category tile",
       "product_accordion": "Product details row",
       "note": "Note"
@@ -1435,7 +1437,8 @@
       "add_button_style": "Add to bag button",
       "title_size": "Title size",
       "scroll_message": "Scroll the message",
-      "heading_font": "Heading font"
+      "heading_font": "Heading font",
+      "image_width": "Image width"
     },
     "info": {
       "gold_text": "Antique gold fails contrast on ivory and blush, so small gold text there uses this darker tone.",
@@ -1496,6 +1499,7 @@
       "show_instagram": "Uses the Instagram link from Theme settings. The message links there too when it has no link of its own.",
       "header_localization": "Shown on desktop when you sell to more than one country or in more than one language.",
       "brand_image": "Shown above the logo. A wide image works well, such as four photos side by side.",
+      "footer_image": "Give the image alt text, especially when it links somewhere: screen readers use it as the link name. Without it, a linked image uses the heading.",
       "scroll_message": "The message moves slowly across the bar on one line, with a pause button. It stays still for visitors who ask their device for less motion.",
       "heading_font": "Accent sets the heading and text in the accent font from Theme settings > Typography, such as an italic serif, and keeps the heading on one line where it fits."
     },

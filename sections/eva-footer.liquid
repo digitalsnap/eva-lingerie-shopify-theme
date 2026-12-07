@@ -8,7 +8,10 @@
   {%- assign brand_layout = true -%}
 {%- endif -%}
 
-{%- comment -%} A section may output its blocks only once, so both layouts share this. {%- endcomment -%}
+{%- comment -%}
+  A section may output its blocks only once, so both layouts share this. The blocks are menu,
+  text and image columns (blocks/_eva-footer-*.liquid).
+{%- endcomment -%}
 {%- capture footer_menus -%}
   {% content_for 'blocks' %}
 {%- endcapture -%}
@@ -428,10 +431,16 @@
   "enabled_on": {
     "groups": ["footer"]
   },
-  "max_blocks": 4,
+  "max_blocks": 8,
   "blocks": [
     {
       "type": "_eva-footer-menu"
+    },
+    {
+      "type": "_eva-footer-text"
+    },
+    {
+      "type": "_eva-footer-image"
     }
   ],
   "settings": [
