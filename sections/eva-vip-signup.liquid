@@ -1,0 +1,571 @@
+{%- comment -%}
+  The Eva VIP landing page (templates/page.eva-vip-signup.json, the page at /pages/eva-vip-signup),
+  where the Instagram link sends people. The top half is the VIP pop-up's offer: the same photo and
+  the same sign-up (snippets/eva-vip-form.liquid). Below it, how it works (step blocks); the
+  template follows with the launch styles. On phones, a bar takes visitors back up to the form once
+  they have scrolled past it (assets/eva-vip.js).
+
+  The photo: an image picked in the editor, else the Eva holiday photo that ships with the theme,
+  pre-cropped (assets/eva-vip-landing-mobile.jpg, 4:3 above the form on phones and tablets;
+  assets/eva-vip-landing.jpg, 3:4 beside it on desktops).
+{%- endcomment -%}
+
+{%- liquid
+  assign image = section.settings.image
+  assign show_media = section.settings.show_image
+  assign image_style = ''
+  if image != blank and image.presentation.focal_point != blank
+    assign image_style = 'object-position: ' | append: image.presentation.focal_point
+  endif
+
+  # A fixed id, so the sign-up bar and outside links (/pages/eva-vip-signup#eva-vip-join) can reach the form.
+  assign join_id = 'eva-vip-join'
+-%}
+
+<script
+  src="{{ 'eva-vip.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+<div
+  class="eva-vip-page eva-section eva-scheme-ivory{% if show_media %} eva-vip-page--media{% endif %}"
+  style="--eva-pt: {{ section.settings.padding_top }}px; --eva-pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="eva-page eva-vip-page__grid{% if show_media %} eva-vip-page__grid--media eva-vip-page__grid--image-{{ section.settings.image_position }}{% endif %}">
+    {%- if show_media -%}
+      <div class="eva-vip-page__media eva-media">
+        {%- comment -%} The page's largest image and in view on arrival, so it loads first. {%- endcomment -%}
+        {%- if image != blank -%}
+          {{
+            image
+            | image_url: width: 1600
+            | image_tag:
+              widths: '375, 550, 750, 1000, 1200, 1600',
+              sizes: '(min-width: 990px) 50vw, 100vw',
+              loading: 'eager',
+              fetchpriority: 'high',
+              style: image_style
+          }}
+        {%- else -%}
+          <picture>
+            <source
+              media="(min-width: 990px)"
+              srcset="{{ 'eva-vip-landing.jpg' | asset_url }}"
+              width="1000"
+              height="1334"
+            >
+            <img
+              src="{{ 'eva-vip-landing-mobile.jpg' | asset_url }}"
+              alt="{{ 'eva.vip.photo_alt' | t | escape }}"
+              width="1200"
+              height="900"
+              loading="eager"
+              fetchpriority="high"
+            >
+          </picture>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div
+      id="{{ join_id }}"
+      class="eva-vip-page__content"
+    >
+      {%- render 'eva-vip-form', section: section, heading_tag: 'h1', heading_size: section.settings.heading_size -%}
+
+      {%- if section.settings.fine_print != blank or page.content != blank -%}
+        <div class="eva-caption eva-rte eva-vip-page__terms">
+          {%- if section.settings.fine_print != blank -%}
+            <p>{{ section.settings.fine_print }}</p>
+          {%- endif -%}
+          {{- page.content -}}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="eva-page eva-vip-page__steps">
+      {%- if section.settings.steps_heading != blank -%}
+        <h2 class="eva-heading eva-heading--xs eva-vip-page__steps-heading">{{ section.settings.steps_heading }}</h2>
+      {%- endif -%}
+      <ol
+        class="eva-vip-page__step-list"
+        role="list"
+      >
+        {%- for block in section.blocks -%}
+          <li
+            class="eva-vip-page__step"
+            data-eva-reveal
+            {{ block.shopify_attributes }}
+          >
+            <span
+              class="eva-vip-page__step-number"
+              aria-hidden="true"
+            >
+              {{- forloop.index | prepend: '0' -}}
+            </span>
+            {%- if block.settings.title != blank -%}
+              <h3 class="eva-vip-page__step-title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="eva-body eva-vip-page__step-text">{{ block.settings.text }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  {%- endif -%}
+</div>
+
+{%- if section.settings.show_sticky and section.settings.sticky_label != blank -%}
+  <eva-vip-sticky
+    class="eva-vip-page__sticky"
+    data-target="{{ join_id }}"
+    hidden
+  >
+    <a
+      href="#{{ join_id }}"
+      class="eva-button eva-button--primary eva-vip-page__sticky-button"
+    >
+      {{- section.settings.sticky_label | escape -}}
+    </a>
+  </eva-vip-sticky>
+{%- endif -%}
+
+{% stylesheet %}
+  .eva-vip-page__grid {
+    display: grid;
+    gap: clamp(1.75rem, 5vw, 3rem);
+    align-items: center;
+  }
+
+  .eva-vip-page__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-inline-size: 36rem;
+    margin-inline: auto;
+    scroll-margin-block-start: calc(var(--eva-header-height, 3.5rem) + 1.5rem);
+  }
+
+  .eva-vip-page__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .eva-vip-page__terms {
+    text-align: center;
+  }
+
+  .eva-vip-page__terms a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: currentcolor;
+  }
+
+  /* How it works */
+  .eva-vip-page__steps {
+    margin-block-start: clamp(3rem, 8vw, 5.5rem);
+    padding-block-start: clamp(2.5rem, 6vw, 4rem);
+    border-block-start: 1px solid var(--eva-line);
+    text-align: center;
+  }
+
+  .eva-vip-page__steps-heading {
+    margin-block-end: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .eva-vip-page__step-list {
+    display: grid;
+    gap: 2.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .eva-vip-page__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    max-inline-size: 22rem;
+    margin-inline: auto;
+  }
+
+  .eva-vip-page__step-number {
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--eva-gold-text);
+  }
+
+  .eva-vip-page__step-title {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-subheading--family);
+    font-weight: var(--font-subheading--weight);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: var(--eva-tracking-label);
+    text-transform: uppercase;
+  }
+
+  .eva-vip-page__step-text {
+    color: var(--eva-muted, currentcolor);
+  }
+
+  /* Phones: a bar back to the form once it has scrolled away (shown by assets/eva-vip.js). */
+  .eva-vip-page__sticky {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: var(--layer-raised);
+    display: block;
+    padding: 0.75rem var(--eva-gutter) calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    border-block-start: 1px solid var(--eva-line);
+    background-color: rgb(255 255 255 / 0.96);
+  }
+
+  .eva-vip-page__sticky[hidden] {
+    display: none;
+  }
+
+  .eva-vip-page__sticky-button {
+    width: 100%;
+  }
+
+  html.eva-motion .eva-vip-page__sticky:not([hidden]) {
+    animation: eva-rise 0.5s var(--eva-ease-out) both;
+  }
+
+  /* Phones and tablets: the photo runs edge to edge, straight under the header. */
+  @media screen and (max-width: 989px) {
+    .eva-vip-page--media {
+      padding-block-start: 0;
+    }
+
+    .eva-vip-page__grid--media .eva-vip-page__media {
+      margin-inline: calc(-1 * var(--eva-gutter));
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .eva-vip-page__grid--media .eva-vip-page__media {
+      aspect-ratio: 16 / 9;
+    }
+
+    .eva-vip-page__media img {
+      object-position: 50% 35%;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .eva-vip-page__step-list {
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: 3rem;
+    }
+  }
+
+  /* Desktops: the photo beside the form; no sign-up bar, the form is never far away. */
+  @media screen and (min-width: 990px) {
+    .eva-vip-page__grid--media {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+
+    .eva-vip-page__grid--image-right .eva-vip-page__media {
+      order: 2;
+    }
+
+    .eva-vip-page__grid--media .eva-vip-page__media {
+      aspect-ratio: 3 / 4;
+    }
+
+    .eva-vip-page__grid--media .eva-vip-page__content {
+      margin-inline: 0;
+    }
+
+    .eva-vip-page__grid--media :is(.eva-vip__view, .eva-vip-page__terms) {
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    .eva-vip-page__grid--media .eva-vip__input {
+      text-align: start;
+    }
+
+    .eva-vip-page__sticky:not([hidden]) {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:eva.sections.vip_signup",
+  "class": "eva-vip-signup-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:eva.content.vip_info"
+    },
+    {
+      "type": "header",
+      "content": "t:eva.content.vip_offer"
+    },
+    {
+      "type": "text",
+      "id": "discount_code",
+      "label": "t:eva.settings.discount_code",
+      "info": "t:eva.info.vip_discount_code",
+      "default": "EVAVIP50"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:eva.settings.vip_collection",
+      "info": "t:eva.info.vip_collection"
+    },
+    {
+      "type": "text",
+      "id": "vip_tag",
+      "label": "t:eva.settings.vip_tag",
+      "info": "t:eva.info.vip_tag",
+      "default": "Eva VIP"
+    },
+    {
+      "type": "text",
+      "id": "source_tag",
+      "label": "t:eva.settings.vip_source_tag",
+      "info": "t:eva.info.vip_source_tag",
+      "default": "eva-vip-landing"
+    },
+    {
+      "type": "header",
+      "content": "t:eva.content.content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:eva.settings.eyebrow",
+      "default": "Eva VIP"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:eva.settings.heading",
+      "default": "Sign up for the Eva newsletter and get <em>50% off</em> selected launch styles"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:eva.settings.heading_size",
+      "options": [
+        { "value": "sm", "label": "t:eva.options.small" },
+        { "value": "md", "label": "t:eva.options.medium" },
+        { "value": "lg", "label": "t:eva.options.large" }
+      ],
+      "default": "md"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:eva.settings.text",
+      "default": "Join the Eva VIP email list for first access to every launch and private offers. Your discount applies at checkout."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "t:eva.settings.placeholder",
+      "default": "Your email"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:eva.settings.button_label",
+      "default": "Join Eva VIP"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "consent",
+      "label": "t:eva.settings.consent",
+      "info": "t:eva.info.consent",
+      "default": "By signing up you join the Eva VIP email list and agree to receive marketing emails from Eva Lingerie. Unsubscribe at any time."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "fine_print",
+      "label": "t:eva.settings.fine_print",
+      "info": "t:eva.info.fine_print",
+      "default": "Valid on selected launch styles while stocks last. One use per customer."
+    },
+    {
+      "type": "header",
+      "content": "t:eva.content.vip_success"
+    },
+    {
+      "type": "text",
+      "id": "success_eyebrow",
+      "label": "t:eva.settings.success_eyebrow",
+      "default": "Welcome to Eva VIP"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "success_heading",
+      "label": "t:eva.settings.success_heading",
+      "default": "Your <em>50% off</em> is ready"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "success_text",
+      "label": "t:eva.settings.success_text",
+      "default": "You're on the Eva VIP list. Use this code at checkout, or shop below and it's added to your bag for you."
+    },
+    {
+      "type": "text",
+      "id": "success_button_label",
+      "label": "t:eva.settings.success_button_label",
+      "default": "Shop launch styles"
+    },
+    {
+      "type": "checkbox",
+      "id": "preview_success",
+      "label": "t:eva.settings.preview_success",
+      "info": "t:eva.info.preview_success",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:eva.content.media"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "t:eva.settings.vip_show_image",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:eva.settings.image",
+      "info": "t:eva.info.vip_page_image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:eva.settings.image_position",
+      "options": [
+        { "value": "left", "label": "t:eva.options.left" },
+        { "value": "right", "label": "t:eva.options.right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "t:eva.content.vip_steps"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "steps_heading",
+      "label": "t:eva.settings.heading",
+      "default": "How Eva VIP works"
+    },
+    {
+      "type": "header",
+      "content": "t:eva.content.vip_sticky"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky",
+      "label": "t:eva.settings.vip_show_sticky",
+      "info": "t:eva.info.vip_sticky",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sticky_label",
+      "label": "t:eva.settings.label",
+      "default": "Get 50% off launch styles"
+    },
+    {
+      "type": "header",
+      "content": "t:eva.content.spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:eva.settings.padding_top",
+      "info": "t:eva.info.vip_padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:eva.settings.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "t:eva.blocks.vip_step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:eva.settings.vip_step_title",
+          "default": "Join with your email"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "t:eva.settings.text",
+          "default": "Sign up above to join the Eva VIP email list."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:eva.sections.vip_signup",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Join with your email",
+            "text": "Sign up above to join the Eva VIP email list."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Your 50% off is saved",
+            "text": "Your code is added to your bag and applies at checkout on selected launch styles."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "First to every launch",
+            "text": "Early access to new Eva collections and private offers, straight to your inbox."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

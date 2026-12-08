@@ -1,0 +1,479 @@
+{%- comment -%}
+  The Eva VIP pop-up (added to the homepage in templates/index.json): the same sign-up as the
+  Eva VIP page, in a dialog. The form and unlocked code come from snippets/eva-vip-form.liquid;
+  timing, dismissal and the corner tab live in assets/eva-vip.js.
+
+  The photo: an image picked in the editor, else the Eva holiday photo that ships with the theme,
+  pre-cropped for each layout (assets/eva-vip-popup.jpg, 3:4 beside the form from tablets up;
+  assets/eva-vip-popup-mobile.jpg, 16:9 above the form on phones). It loads only when the pop-up
+  opens, so it costs the homepage nothing until then.
+{%- endcomment -%}
+
+{%- liquid
+  assign vip_tag = section.settings.vip_tag | strip | remove: ',' | default: 'Eva VIP'
+  assign show_popup = section.settings.enabled
+
+  # Never on the Eva VIP landing page itself, the bag or the password page.
+  if template.suffix == 'eva-vip-signup' or template.name == 'cart' or template.name == 'password'
+    assign show_popup = false
+  endif
+  if section.settings.hide_for_members and customer and customer.tags contains vip_tag
+    assign show_popup = false
+  endif
+  if request.design_mode and section.settings.enabled
+    assign show_popup = true
+  endif
+
+  assign dialog_id = 'EvaVipPopup-' | append: section.id
+  assign title_id = 'EvaVipTitle-' | append: section.id
+  assign image = section.settings.image
+  assign show_media = section.settings.show_image
+  assign image_style = ''
+  if image != blank and image.presentation.focal_point != blank
+    assign image_style = 'object-position: ' | append: image.presentation.focal_point
+  endif
+-%}
+
+{%- if show_popup -%}
+  <script
+    src="{{ 'eva-vip.js' | asset_url }}"
+    type="module"
+    fetchpriority="low"
+  ></script>
+
+  <eva-vip-popup
+    class="eva-vip-popup"
+    data-delay="{{ section.settings.delay }}"
+    data-dismiss-days="{{ section.settings.dismiss_days }}"
+    {% if section.settings.auto_open_mobile %}
+      data-auto-open-mobile
+    {% endif %}
+    {% if section.settings.show_teaser %}
+      data-teaser
+    {% endif %}
+    {% if request.design_mode %}
+      data-design-mode
+    {% endif %}
+  >
+    {%- if section.settings.show_teaser -%}
+      <div
+        class="eva-vip-popup__teaser"
+        data-vip-teaser
+        hidden
+      >
+        <button
+          type="button"
+          class="eva-vip-popup__teaser-open"
+          data-vip-open
+          aria-haspopup="dialog"
+          aria-controls="{{ dialog_id }}"
+        >
+          {{- section.settings.teaser_label | escape -}}
+        </button>
+        <button
+          type="button"
+          class="eva-vip-popup__teaser-close"
+          data-vip-hide-teaser
+          aria-label="{{ 'eva.vip.hide_teaser' | t }}"
+        >
+          {%- render 'eva-icon', icon: 'close' -%}
+        </button>
+      </div>
+    {%- endif -%}
+
+    <dialog-component id="{{ dialog_id }}">
+      <dialog
+        ref="dialog"
+        class="eva-vip-popup__dialog eva-scheme-ivory{% if show_media %} eva-vip-popup__dialog--has-image{% unless section.settings.show_image_mobile %} eva-vip-popup__dialog--no-phone-image{% endunless %}{% endif %}"
+        aria-labelledby="{{ title_id }}"
+      >
+        {%- comment -%} First in the dialog, so it takes focus on open and sits over the photo on phones. {%- endcomment -%}
+        <button
+          type="button"
+          class="eva-icon-button eva-vip-popup__close"
+          on:click="dialog-component/closeDialog"
+          aria-label="{{ 'eva.vip.close' | t }}"
+        >
+          {%- render 'eva-icon', icon: 'close' -%}
+        </button>
+
+        {%- if show_media -%}
+          <div class="eva-vip-popup__media eva-media">
+            {%- if image != blank -%}
+              {{
+                image
+                | image_url: width: 1200
+                | image_tag:
+                  widths: '450, 600, 900, 1200',
+                  sizes: '(min-width: 750px) 27rem, min(27rem, 100vw)',
+                  loading: 'lazy',
+                  alt: '',
+                  style: image_style
+              }}
+            {%- else -%}
+              <picture>
+                <source
+                  media="(min-width: 750px)"
+                  srcset="{{ 'eva-vip-popup.jpg' | asset_url }}"
+                  width="864"
+                  height="1152"
+                >
+                <img
+                  src="{{ 'eva-vip-popup-mobile.jpg' | asset_url }}"
+                  alt=""
+                  width="800"
+                  height="450"
+                  loading="lazy"
+                >
+              </picture>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <div class="eva-vip-popup__content">
+          {%- render 'eva-vip-form', section: section, heading_tag: 'h2', heading_size: 'sm', dismiss: true -%}
+        </div>
+      </dialog>
+    </dialog-component>
+  </eva-vip-popup>
+{%- endif -%}
+
+{% stylesheet %}
+  .eva-vip-popup__teaser {
+    position: fixed;
+    inset-block-end: 1rem;
+    inset-inline-start: 1rem;
+    z-index: var(--layer-raised);
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--eva-charcoal);
+    background-color: var(--eva-ivory);
+    color: var(--eva-charcoal);
+    box-shadow: 0 0.5rem 1.5rem rgb(43 34 38 / 0.12);
+  }
+
+  .eva-vip-popup__teaser[hidden] {
+    display: none;
+  }
+
+  .eva-vip-popup__teaser-open {
+    min-height: 2.75rem;
+    padding: 0.75rem 1rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: var(--font-subheading--family);
+    font-weight: var(--font-subheading--weight);
+    font-size: 0.6875rem;
+    letter-spacing: var(--eva-tracking-label);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .eva-vip-popup__teaser-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    border: 0;
+    border-inline-start: 1px solid var(--eva-line);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .eva-vip-popup__teaser-close .eva-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  :is(.eva-vip-popup__teaser-open, .eva-vip-popup__teaser-close):focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: -4px;
+  }
+
+  html.eva-motion .eva-vip-popup__teaser:not([hidden]) {
+    animation: eva-rise 0.8s var(--eva-ease-out) both;
+  }
+
+  .eva-vip-popup__dialog {
+    width: min(27rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .eva-vip-popup__dialog::backdrop {
+    background-color: rgb(43 34 38 / 0.5);
+  }
+
+  .eva-vip-popup__dialog[open] {
+    display: grid;
+    animation: eva-rise 0.5s var(--eva-ease-out);
+  }
+
+  .eva-vip-popup__dialog.dialog-closing {
+    animation: eva-vip-out 0.2s var(--eva-ease) forwards;
+  }
+
+  @keyframes eva-vip-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* Phones: a 16:9 strip above the form. */
+  .eva-vip-popup__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .eva-vip-popup__content {
+    padding: clamp(2.75rem, 6vw, 3.25rem) clamp(1.5rem, 4vw, 2.5rem) clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  /* Pinned to the dialog's corner, over the photo on phones, so it gets a light ground there. */
+  .eva-vip-popup__close {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    z-index: 1;
+    background-color: rgb(255 255 255 / 0.85);
+    color: var(--eva-charcoal);
+  }
+
+  .eva-vip-popup__content .eva-vip__shop {
+    width: 100%;
+  }
+
+  @media screen and (max-width: 749px) {
+    .eva-vip-popup__dialog--no-phone-image .eva-vip-popup__media {
+      display: none;
+    }
+
+    .eva-vip-popup__dialog--has-image:not(.eva-vip-popup__dialog--no-phone-image) .eva-vip-popup__content {
+      padding-block-start: 1.75rem;
+    }
+  }
+
+  /* Tablets and up: the photo beside the form, as tall as the form. */
+  @media screen and (min-width: 750px) {
+    .eva-vip-popup__dialog--has-image {
+      width: min(54rem, calc(100vw - 4rem));
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .eva-vip-popup__dialog--has-image .eva-vip-popup__media {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+
+    .eva-vip-popup__dialog--has-image .eva-vip-popup__content {
+      align-self: center;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:eva.sections.vip_popup",
+  "class": "eva-vip-popup-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:eva.content.vip_popup_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "t:eva.settings.vip_popup_enabled",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:eva.content.vip_offer"
+    },
+    {
+      "type": "text",
+      "id": "discount_code",
+      "label": "t:eva.settings.discount_code",
+      "info": "t:eva.info.vip_discount_code",
+      "default": "EVAVIP50"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:eva.settings.vip_collection",
+      "info": "t:eva.info.vip_collection"
+    },
+    {
+      "type": "text",
+      "id": "vip_tag",
+      "label": "t:eva.settings.vip_tag",
+      "info": "t:eva.info.vip_tag",
+      "default": "Eva VIP"
+    },
+    {
+      "type": "text",
+      "id": "source_tag",
+      "label": "t:eva.settings.vip_source_tag",
+      "info": "t:eva.info.vip_source_tag",
+      "default": "eva-vip-popup"
+    },
+    {
+      "type": "header",
+      "content": "t:eva.content.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "t:eva.settings.vip_show_image",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:eva.settings.image",
+      "info": "t:eva.info.vip_popup_image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image_mobile",
+      "label": "t:eva.settings.vip_show_image_mobile",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:eva.settings.eyebrow",
+      "default": "Eva VIP"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:eva.settings.heading",
+      "default": "Sign up for the Eva newsletter and get <em>50% off</em> selected launch styles"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:eva.settings.text",
+      "default": "Join the Eva VIP email list. Your discount applies at checkout."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "t:eva.settings.placeholder",
+      "default": "Your email"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:eva.settings.button_label",
+      "default": "Join Eva VIP"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "consent",
+      "label": "t:eva.settings.consent",
+      "info": "t:eva.info.consent",
+      "default": "By signing up you join the Eva VIP email list and agree to receive marketing emails from Eva Lingerie. Unsubscribe at any time."
+    },
+    {
+      "type": "header",
+      "content": "t:eva.content.vip_success"
+    },
+    {
+      "type": "text",
+      "id": "success_eyebrow",
+      "label": "t:eva.settings.success_eyebrow",
+      "default": "Welcome to Eva VIP"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "success_heading",
+      "label": "t:eva.settings.success_heading",
+      "default": "Your <em>50% off</em> is ready"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "success_text",
+      "label": "t:eva.settings.success_text",
+      "default": "Use this code at checkout, or shop below and it's added to your bag for you."
+    },
+    {
+      "type": "text",
+      "id": "success_button_label",
+      "label": "t:eva.settings.success_button_label",
+      "default": "Shop launch styles"
+    },
+    {
+      "type": "checkbox",
+      "id": "preview_success",
+      "label": "t:eva.settings.preview_success",
+      "info": "t:eva.info.preview_success",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:eva.content.welcome_timing"
+    },
+    {
+      "type": "range",
+      "id": "delay",
+      "label": "t:eva.settings.welcome_delay",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "s",
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_open_mobile",
+      "label": "t:eva.settings.welcome_auto_mobile",
+      "info": "t:eva.info.vip_auto_mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_teaser",
+      "label": "t:eva.settings.welcome_teaser",
+      "info": "t:eva.info.vip_teaser",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "teaser_label",
+      "label": "t:eva.settings.welcome_teaser_label",
+      "default": "50% off launch styles"
+    },
+    {
+      "type": "range",
+      "id": "dismiss_days",
+      "label": "t:eva.settings.welcome_dismiss_days",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "d",
+      "default": 7
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_for_members",
+      "label": "t:eva.settings.vip_hide_members",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:eva.sections.vip_popup"
+    }
+  ]
+}
+{% endschema %}

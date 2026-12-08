@@ -1,0 +1,73 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "eva-vip-signup",
+      "blocks": {
+        "step_join": {
+          "type": "step",
+          "settings": {
+            "title": "Join with your email",
+            "text": "Sign up above to join the Eva VIP email list."
+          }
+        },
+        "step_code": {
+          "type": "step",
+          "settings": {
+            "title": "Your 50% off is saved",
+            "text": "Your code is added to your bag and applies at checkout on selected launch styles."
+          }
+        },
+        "step_launch": {
+          "type": "step",
+          "settings": {
+            "title": "First to every launch",
+            "text": "Early access to new Eva collections and private offers, straight to your inbox."
+          }
+        }
+      },
+      "block_order": [
+        "step_join",
+        "step_code",
+        "step_launch"
+      ],
+      "settings": {
+        "discount_code": "EVAVIP50",
+        "collection": "christmas-collection",
+        "vip_tag": "Eva VIP",
+        "source_tag": "eva-vip-landing",
+        "eyebrow": "Eva VIP",
+        "heading": "Sign up for the Eva newsletter and get <em>50% off</em> selected launch styles",
+        "heading_size": "md",
+        "text": "Join the Eva VIP email list for first access to every launch and private offers. Your discount applies at checkout.",
+        "placeholder": "Your email",
+        "button_label": "Join Eva VIP",
+        "consent": "By signing up you join the Eva VIP email list and agree to receive marketing emails from Eva Lingerie. Unsubscribe at any time.",
+        "fine_print": "Valid on selected launch styles while stocks last. One use per customer.",
+        "success_eyebrow": "Welcome to Eva VIP",
+        "success_heading": "Your <em>50% off</em> is ready",
+        "success_text": "You're on the Eva VIP list. Use this code at checkout, or shop below and it's added to your bag for you.",
+        "success_button_label": "Shop launch styles",
+        "preview_success": false,
+        "show_image": true,
+        "image_position": "left",
+        "steps_heading": "How Eva VIP works",
+        "show_sticky": true,
+        "sticky_label": "Get 50% off launch styles",
+        "padding_top": 48,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

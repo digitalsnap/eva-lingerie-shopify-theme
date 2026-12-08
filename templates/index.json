@@ -184,6 +184,35 @@
         "padding_top": 88,
         "padding_bottom": 88
       }
+    },
+    "vip_popup": {
+      "type": "eva-vip-popup",
+      "settings": {
+        "enabled": true,
+        "discount_code": "EVAVIP50",
+        "collection": "christmas-collection",
+        "vip_tag": "Eva VIP",
+        "source_tag": "eva-vip-popup",
+        "eyebrow": "Eva VIP",
+        "heading": "Sign up for the Eva newsletter and get <em>50% off</em> selected launch styles",
+        "text": "Join the Eva VIP email list. Your discount applies at checkout.",
+        "placeholder": "Your email",
+        "button_label": "Join Eva VIP",
+        "consent": "By signing up you join the Eva VIP email list and agree to receive marketing emails from Eva Lingerie. Unsubscribe at any time.",
+        "success_eyebrow": "Welcome to Eva VIP",
+        "success_heading": "Your <em>50% off</em> is ready",
+        "success_text": "Use this code at checkout, or shop below and it's added to your bag for you.",
+        "success_button_label": "Shop launch styles",
+        "preview_success": false,
+        "show_image": true,
+        "show_image_mobile": true,
+        "delay": 6,
+        "auto_open_mobile": true,
+        "show_teaser": true,
+        "teaser_label": "50% off launch styles",
+        "dismiss_days": 7,
+        "hide_for_members": true
+      }
     }
   },
   "order": [
@@ -194,6 +223,7 @@
     "bodysuits_sleep",
     "collection_silk",
     "collection_lace",
-    "eva_newsletter_fcBQQV"
+    "eva_newsletter_fcBQQV",
+    "vip_popup"
   ]
 }

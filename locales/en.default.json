@@ -577,6 +577,18 @@
       "applied": "Applied to your bag.",
       "start_shopping": "Start shopping"
     },
+    "vip": {
+      "hide_teaser": "Hide the VIP offer",
+      "photo_alt": "Model in red Eva lingerie and long red gloves holding up a wrapped gift by a Christmas tree",
+      "close": "Close",
+      "error": "Please enter a valid email address.",
+      "privacy": "Privacy policy",
+      "no_thanks": "No thanks",
+      "code_label": "Your code",
+      "copy": "Copy",
+      "copied": "Copied",
+      "saved": "Saved to your bag. It applies at checkout on selected launch styles."
+    },
     "announcement": {
       "instagram": "Eva on Instagram (opens in a new window)"
     }
