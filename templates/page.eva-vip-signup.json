@@ -11,34 +11,6 @@
   "sections": {
     "main": {
       "type": "eva-vip-signup",
-      "blocks": {
-        "step_join": {
-          "type": "step",
-          "settings": {
-            "title": "Join with your email",
-            "text": "Sign up above to join the Eva VIP email list."
-          }
-        },
-        "step_code": {
-          "type": "step",
-          "settings": {
-            "title": "Your 50% off is saved",
-            "text": "Your code is added to your bag and applies at checkout on selected launch styles."
-          }
-        },
-        "step_launch": {
-          "type": "step",
-          "settings": {
-            "title": "First to every launch",
-            "text": "Early access to new Eva collections and private offers, straight to your inbox."
-          }
-        }
-      },
-      "block_order": [
-        "step_join",
-        "step_code",
-        "step_launch"
-      ],
       "settings": {
         "discount_code": "EVAVIP50",
         "collection": "christmas-collection",
@@ -60,7 +32,7 @@
         "show_image": true,
         "image_position": "left",
         "steps_heading": "How Eva VIP works",
-        "show_sticky": true,
+        "show_sticky": false,
         "sticky_label": "Get 50% off launch styles",
         "padding_top": 48,
         "padding_bottom": 72
