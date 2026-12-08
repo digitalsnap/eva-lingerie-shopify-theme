@@ -16,9 +16,10 @@
       "settings": {
         "text": "Follow us on Instagram",
         "link": "",
-        "color_scheme": "wine",
         "style": "plain",
-        "show_instagram": true
+        "scroll": false,
+        "show_instagram": true,
+        "color_scheme": "wine"
       }
     },
     "header": {
@@ -26,23 +27,23 @@
       "settings": {
         "menu": "main-menu",
         "wordmark": "EVA",
+        "layout": "logo_left",
         "show_search": true,
+        "show_localization": true,
         "show_account": true,
         "sticky": true,
-        "color_scheme": "ivory",
-        "layout": "logo_left",
-        "show_localization": true
+        "color_scheme": "ivory"
       }
     },
     "announcement_offer": {
       "type": "eva-announcement-bar",
       "settings": {
-        "text": "Free shipping on orders over [amount] · Ships to Europe, US and UAE",
+        "text": "Free shipping on orders over $50 · Ships to Europe, US and UAE",
         "link": "",
         "style": "label",
+        "scroll": true,
         "show_instagram": false,
-        "color_scheme": "blush",
-        "scroll": true
+        "color_scheme": "blush"
       }
     }
   },
