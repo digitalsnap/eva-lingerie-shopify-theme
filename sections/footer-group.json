@@ -27,7 +27,7 @@
           "type": "_eva-footer-menu",
           "settings": {
             "heading": "Account",
-            "menu": ""
+            "menu": "customer-account-main-menu"
           },
           "blocks": {}
         },
@@ -35,7 +35,7 @@
           "type": "_eva-footer-menu",
           "settings": {
             "heading": "Information",
-            "menu": ""
+            "menu": "footer"
           },
           "blocks": {}
         },
