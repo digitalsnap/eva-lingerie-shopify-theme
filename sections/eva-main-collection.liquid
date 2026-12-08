@@ -42,6 +42,13 @@
   # The first row is often the Largest Contentful Paint (no banner image, or on tall screens), so it
   # never lazy-loads.
   assign eager_cards = columns
+
+  # A collection with no products yet shows "Coming Soon" on its own: no filters, sorting or
+  # "0 products". Category pills from the menu stay, so shoppers can move on to another category.
+  assign coming_soon = false
+  if collection.all_products_count == 0
+    assign coming_soon = true
+  endif
 -%}
 
 {%- capture filter_query -%}{%- render 'eva-filter-query', results: collection -%}{%- endcapture -%}
@@ -58,6 +65,7 @@
   style="--eva-pt: {{ section.settings.padding_top }}px; --eva-pb: {{ section.settings.padding_bottom }}px; --eva-columns: {{ columns }}; --eva-card-ratio: {{ section.settings.image_ratio }};"
 >
   <div class="eva-page">
+    {%- unless coming_soon and pill_parent == nil -%}
     <div class="eva-collection__toolbar eva-collection__toolbar--{{ section.settings.toolbar_style }}">
       {%- if pill_parent != nil -%}
         <nav
@@ -91,7 +99,7 @@
             {%- endfor -%}
           </ul>
         </nav>
-      {%- elsif pill_filter != nil -%}
+      {%- elsif pill_filter != nil and coming_soon == false -%}
         {%- liquid
           assign pill_base_url = pill_filter.url_to_remove
           assign pill_joiner = '?'
@@ -139,29 +147,34 @@
         </nav>
       {%- endif -%}
 
-      {%- render 'eva-facet-actions',
-        results: collection,
-        base_url: collection.url,
-        drawer_id: drawer_id,
-        skip_param: skip_param,
-        show_filter: section.settings.enable_filtering,
-        show_sort: section.settings.enable_sorting
-      -%}
+      {%- unless coming_soon -%}
+        {%- render 'eva-facet-actions',
+          results: collection,
+          base_url: collection.url,
+          drawer_id: drawer_id,
+          skip_param: skip_param,
+          show_filter: section.settings.enable_filtering,
+          show_sort: section.settings.enable_sorting
+        -%}
 
-      {%- if section.settings.toolbar_style == 'plain' -%}
-        <p class="eva-collection__count eva-collection__count--inline">
-          {{- 'eva.collection.product_count' | t: count: collection.products_count -}}
-        </p>
-      {%- endif -%}
+        {%- if section.settings.toolbar_style == 'plain' -%}
+          <p class="eva-collection__count eva-collection__count--inline">
+            {{- 'eva.collection.product_count' | t: count: collection.products_count -}}
+          </p>
+        {%- endif -%}
+      {%- endunless -%}
     </div>
-
-    {%- unless section.settings.toolbar_style == 'plain' -%}
-      <p class="eva-collection__count eva-caption">
-        {{- 'eva.collection.product_count' | t: count: collection.products_count -}}
-      </p>
     {%- endunless -%}
 
-    {%- render 'eva-active-filters', results: collection, base_url: collection.url -%}
+    {%- unless coming_soon -%}
+      {%- unless section.settings.toolbar_style == 'plain' -%}
+        <p class="eva-collection__count eva-caption">
+          {{- 'eva.collection.product_count' | t: count: collection.products_count -}}
+        </p>
+      {%- endunless -%}
+
+      {%- render 'eva-active-filters', results: collection, base_url: collection.url -%}
+    {%- endunless -%}
 
     <h2 class="visually-hidden">{{ 'eva.collection.products_heading' | t: title: collection.title }}</h2>
 
@@ -192,7 +205,15 @@
         </ul>
       {%- else -%}
         <div class="eva-collection__empty">
-          <p class="eva-heading eva-heading--xs">{{ 'eva.collection.empty_title' | t }}</p>
+          {%- comment -%}
+            A collection with no products yet says "Coming Soon". When filters (or a page past the
+            last) leave nothing to show, it still says "No products found".
+          {%- endcomment -%}
+          {%- if coming_soon -%}
+            <p class="eva-heading eva-heading--xs">{{ 'eva.collection.coming_soon' | t }}</p>
+          {%- else -%}
+            <p class="eva-heading eva-heading--xs">{{ 'eva.collection.empty_title' | t }}</p>
+          {%- endif -%}
           {%- if filter_query != blank -%}
             <a
               href="{{ clear_url }}"
@@ -274,7 +295,7 @@
   </div>
 </div>
 
-{%- if section.settings.enable_filtering -%}
+{%- if section.settings.enable_filtering and coming_soon == false -%}
   {%- render 'eva-filter-drawer',
     results: collection,
     base_url: collection.url,

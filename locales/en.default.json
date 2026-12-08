@@ -433,7 +433,8 @@
       "remove_filter": "Remove filter",
       "clear_all": "Clear all",
       "products_heading": "{{ title }} products",
-      "empty_title": "No products found",
+      "empty_title": "Coming Soon",
+      "coming_soon": "Coming Soon",
       "price_from": "From",
       "price_to": "To",
       "show_results": "Show results"
