@@ -44,7 +44,7 @@
           "name": "t:eva.blocks.footer_text",
           "settings": {
             "heading": "Contact Us",
-            "text": "<p>Email: evalingerie012@gmail.com<br/>Phone: TBD</p><p>Location: TBD</p>"
+            "text": "<p>Email: evalingerie012@gmail.com<br/></p>"
           },
           "blocks": {}
         }
