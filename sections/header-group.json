@@ -38,7 +38,7 @@
     "announcement_offer": {
       "type": "eva-announcement-bar",
       "settings": {
-        "text": "Free shipping on orders over $50 · Ships to Europe, US and UAE",
+        "text": "Free shipping on orders over $150 · Ships to Europe, US and UAE",
         "link": "",
         "style": "label",
         "scroll": true,
