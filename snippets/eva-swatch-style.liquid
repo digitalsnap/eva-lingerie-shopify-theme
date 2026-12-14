@@ -1,7 +1,9 @@
 {%- doc -%}
-  Outputs the inline CSS that paints a colour swatch: Shopify's native swatch image or colour first,
-  then the Option A colourways matched by name. Outputs nothing for unknown colours, which then show
-  as an outlined dot.
+  Outputs the inline CSS that paints a colour swatch. Order of preference:
+  1. Shopify's native swatch image or colour (set by linking the option to the Color metafield).
+  2. A colour matched by name: the whole name first ("light blue"), then each word ("Black Lace" → black).
+  3. The name as a CSS colour keyword ("Hot Pink" → hotpink). Browsers ignore an unknown keyword,
+     so a colour nobody can name still shows as an outlined dot.
 
   @param {object} [swatch] - A swatch object (product_option_value.swatch or filter_value.swatch).
   @param {string} [name] - The colour name, used when there is no native swatch.
@@ -14,18 +16,90 @@
   background-image: url({{ swatch.image | image_url: width: 80 }});
 {%- elsif swatch.color -%}
   background-color: {{ swatch.color }};
-{%- else -%}
-  {%- assign colour_key = name | downcase | strip -%}
-  {%- case colour_key -%}
-    {%- when 'noir', 'black' -%}
-      background-color: #1C1518;
-    {%- when 'blush' -%}
-      background-color: #E8C4C0;
-    {%- when 'champagne' -%}
-      background-color: #F2E6DA;
-    {%- when 'wine' -%}
-      background-color: #6B1F2E;
-    {%- when 'ivory', 'white' -%}
-      background-color: #FBF7F4;
-  {%- endcase -%}
+{%- elsif name != blank -%}
+  {%- liquid
+    assign words = name | downcase | replace: '/', ' ' | replace: '-', ' ' | replace: '_', ' ' | replace: '&', ' ' | replace: ',', ' ' | split: ' '
+    assign full_name = words | join: ' '
+    assign candidates = words | join: '|' | prepend: '|' | prepend: full_name | split: '|'
+    assign colour_hex = ''
+
+    for candidate in candidates
+      case candidate
+        when 'noir', 'black', 'jet', 'onyx'
+          assign colour_hex = '#1C1518'
+        when 'ivory', 'white', 'off white', 'snow'
+          assign colour_hex = '#FBF7F4'
+        when 'cream', 'vanilla', 'pearl'
+          assign colour_hex = '#F3EBDD'
+        when 'champagne'
+          assign colour_hex = '#F2E6DA'
+        when 'blush', 'light pink', 'baby pink', 'powder'
+          assign colour_hex = '#E8C4C0'
+        when 'pink'
+          assign colour_hex = '#E3A6B4'
+        when 'rose', 'dusty rose', 'old rose', 'mauve'
+          assign colour_hex = '#C98A95'
+        when 'hot pink', 'fuchsia', 'magenta'
+          assign colour_hex = '#C2185B'
+        when 'red', 'scarlet', 'cherry', 'ruby', 'crimson', 'rouge'
+          assign colour_hex = '#B01E2F'
+        when 'wine', 'burgundy', 'bordeaux', 'maroon', 'merlot', 'oxblood'
+          assign colour_hex = '#6B1F2E'
+        when 'plum', 'aubergine', 'eggplant'
+          assign colour_hex = '#5A2A41'
+        when 'purple', 'violet', 'amethyst'
+          assign colour_hex = '#5E3172'
+        when 'lilac', 'lavender', 'lila'
+          assign colour_hex = '#C8B4D8'
+        when 'nude', 'skin', 'beige', 'sand', 'natural'
+          assign colour_hex = '#D8B49A'
+        when 'latte', 'tan', 'camel', 'caramel'
+          assign colour_hex = '#B88A66'
+        when 'mocha', 'cocoa', 'coffee'
+          assign colour_hex = '#7A5644'
+        when 'brown', 'chocolate', 'espresso'
+          assign colour_hex = '#4E3328'
+        when 'peach', 'apricot'
+          assign colour_hex = '#F2C3A7'
+        when 'coral', 'salmon'
+          assign colour_hex = '#E5806C'
+        when 'orange', 'terracotta', 'rust'
+          assign colour_hex = '#C8602F'
+        when 'yellow', 'lemon', 'mustard'
+          assign colour_hex = '#E3BE4A'
+        when 'gold'
+          assign colour_hex = '#B88E62'
+        when 'silver'
+          assign colour_hex = '#C6C3C5'
+        when 'grey', 'gray', 'smoke'
+          assign colour_hex = '#8C878A'
+        when 'charcoal', 'graphite', 'anthracite'
+          assign colour_hex = '#3A3437'
+        when 'navy', 'midnight'
+          assign colour_hex = '#1F2A44'
+        when 'blue', 'royal blue', 'cobalt', 'sapphire'
+          assign colour_hex = '#2F4E9C'
+        when 'light blue', 'sky', 'sky blue', 'baby blue'
+          assign colour_hex = '#A9C6E3'
+        when 'teal', 'turquoise', 'aqua'
+          assign colour_hex = '#2E8A8A'
+        when 'green', 'emerald', 'forest', 'bottle green'
+          assign colour_hex = '#245C45'
+        when 'olive', 'khaki'
+          assign colour_hex = '#7A7A4A'
+        when 'sage', 'mint', 'pistachio'
+          assign colour_hex = '#B3C4AA'
+      endcase
+
+      if colour_hex != blank
+        break
+      endif
+    endfor
+  -%}
+  {%- if colour_hex != blank -%}
+    background-color: {{ colour_hex }};
+  {%- else -%}
+    {%- comment -%} handleize leaves only a–z, 0–9 and hyphens, so the keyword can't break out of the style attribute. {%- endcomment -%}
+    background-color: {{ full_name | handleize | remove: '-' }};
+  {%- endif -%}
 {%- endif -%}
