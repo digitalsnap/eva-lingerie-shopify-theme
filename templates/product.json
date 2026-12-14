@@ -49,7 +49,7 @@
         "care"
       ],
       "settings": {
-        "eyebrow_source": "vendor",
+        "eyebrow_source": "none",
         "gallery_layout": "grid",
         "description_position": "top",
         "option_style": "rounded",
