@@ -11,6 +11,18 @@
   "type": "header",
   "name": "t:names.header",
   "sections": {
+    "eva_announcement_bar_4MWDk7": {
+      "type": "eva-announcement-bar",
+      "name": "t:eva.sections.announcement",
+      "settings": {
+        "text": "Orders now arrive after Christmas · Give a digital gift card, sent by email",
+        "link": "/products/eva-lingerie-gift-card",
+        "style": "label",
+        "scroll": false,
+        "show_instagram": false,
+        "color_scheme": "wine"
+      }
+    },
     "announcement": {
       "type": "eva-announcement-bar",
       "settings": {
@@ -48,6 +60,7 @@
     }
   },
   "order": [
+    "eva_announcement_bar_4MWDk7",
     "announcement",
     "header",
     "announcement_offer"
