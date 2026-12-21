@@ -50,7 +50,7 @@
     "announcement_offer": {
       "type": "eva-announcement-bar",
       "settings": {
-        "text": "Free shipping on EU and US orders over €150 · Delivery in 10–15 business days",
+        "text": "Free shipping on EU and US orders over €100 ·",
         "link": "/pages/shipping-delivery",
         "style": "label",
         "scroll": true,
