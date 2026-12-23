@@ -13,12 +13,12 @@
       "type": "eva-collection-banner",
       "settings": {
         "eyebrow": "",
+        "content_align": "start",
         "show_description": false,
         "show_image": false,
         "overlay_opacity": 30,
-        "color_scheme": "ivory",
         "media_text": "light",
-        "content_align": "start"
+        "color_scheme": "ivory"
       }
     },
     "main": {
@@ -28,6 +28,8 @@
         "columns": "4",
         "image_ratio": "2 / 3",
         "colour_display": "swatches",
+        "card_style": "eva",
+        "toolbar_style": "plain",
         "show_secondary_image": false,
         "pills_source": "none",
         "pills_menu": "main-menu",
@@ -36,9 +38,7 @@
         "enable_sorting": true,
         "color_scheme": "ivory",
         "padding_top": 32,
-        "padding_bottom": 64,
-        "toolbar_style": "plain",
-        "card_style": "simple"
+        "padding_bottom": 64
       }
     },
     "newsletter": {
@@ -48,6 +48,7 @@
         "text": "Early access to new drops and private offers.",
         "placeholder": "Your email",
         "button_label": "Subscribe",
+        "style": "band",
         "color_scheme": "ivory",
         "padding_top": 88,
         "padding_bottom": 88
