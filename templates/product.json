@@ -51,7 +51,7 @@
       "settings": {
         "eyebrow_source": "none",
         "gallery_layout": "grid",
-        "description_position": "top",
+        "description_position": "bottom",
         "option_style": "rounded",
         "show_quantity": true,
         "add_button_style": "outline",
