@@ -29,7 +29,7 @@
         "image_ratio": "2 / 3",
         "colour_display": "swatches",
         "card_style": "eva",
-        "toolbar_style": "plain",
+        "toolbar_style": "chips",
         "show_secondary_image": false,
         "pills_source": "none",
         "pills_menu": "main-menu",
