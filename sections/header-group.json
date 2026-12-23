@@ -13,6 +13,7 @@
   "sections": {
     "eva_announcement_bar_4MWDk7": {
       "type": "eva-announcement-bar",
+      "disabled": true,
       "name": "t:eva.sections.announcement",
       "settings": {
         "text": "Orders now arrive after Christmas · Give a digital gift card, sent by email",
@@ -50,7 +51,7 @@
     "announcement_offer": {
       "type": "eva-announcement-bar",
       "settings": {
-        "text": "Free shipping on EU and US orders over €100 · Last-minute gift? Make her Christmas with an EVA Gift Card.",
+        "text": "Free shipping on EU and US orders over €100 ·  Last-minute gift? Make her Christmas with an EVA Gift Card.",
         "link": "/pages/shipping-delivery",
         "style": "label",
         "scroll": true,
