@@ -2,7 +2,7 @@
   Renders one of the small line icons used by Eva sections as inline SVG.
   Icons are decorative: the surrounding control must carry the accessible name.
 
-  @param {string} icon - Icon name: 'menu', 'close', 'search', 'account', 'bag', 'chevron', 'play', 'pause',
+  @param {string} icon - Icon name: 'menu', 'close', 'search', 'account', 'bag', 'cart', 'chevron', 'play', 'pause',
     'arrow' or 'instagram'.
   @param {string} [class] - Extra classes for the svg element.
 
@@ -23,6 +23,8 @@
     <svg class="{{ classes }}" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><circle cx="10" cy="6.5" r="3.25"/><path d="M3.5 17.5c.8-3.4 3.4-5.25 6.5-5.25s5.7 1.85 6.5 5.25"/></svg>
   {%- when 'bag' -%}
     <svg class="{{ classes }}" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M4.25 6.75h11.5l-.9 10.75h-9.7z"/><path d="M7.5 6.75V5.5a2.5 2.5 0 0 1 5 0v1.25"/></svg>
+  {%- when 'cart' -%}
+    <svg class="{{ classes }}" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5h2.25l2 9.25h8.5l1.75-6.75H4.8"/><circle cx="7.25" cy="15.75" r="1.1"/><circle cx="13.75" cy="15.75" r="1.1"/></svg>
   {%- when 'chevron' -%}
     <svg class="{{ classes }}" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg>
   {%- when 'play' -%}

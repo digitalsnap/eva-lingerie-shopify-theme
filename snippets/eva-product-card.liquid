@@ -1,8 +1,8 @@
 {%- doc -%}
-  Lean product card: image, title, colourways and price. No JavaScript.
+  Lean product card: image, title, colourways and price. No JavaScript unless buttons are shown.
   Colourways show as names ("Noir · Blush · +2 more", home page) or as swatch dots ("● ● ● +1 more",
   collection grid). The whole card is clickable through the title link, so keyboard users get one
-  tab stop per card. Renders a placeholder card when `product` is blank (theme editor onboarding).
+  tab stop per card (plus its buttons). Renders a placeholder card when `product` is blank (theme editor onboarding).
 
   @param {product} [product] - The product to show.
   @param {string} [sizes] - The `sizes` attribute for the card image.
@@ -12,6 +12,8 @@
   @param {number} [placeholder_index] - Picks the placeholder illustration (1-4) when `product` is blank.
   @param {string} [card_style] - 'eva' (default) or 'simple' (a brand line under the title, a rounded badge
     at the bottom, plainer type).
+  @param {string} [button_layout] - 'none' (default), 'add', 'pair' or 'stacked'; see `eva-card-actions`.
+    The page must also render `eva-card-picker` once.
 
   @example
   {% render 'eva-product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
@@ -20,6 +22,7 @@
 {%- liquid
   assign loading = loading | default: 'lazy'
   assign sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign button_layout = button_layout | default: 'none'
   assign image_widths = '200, 300, 400, 500, 600, 800, 1000'
 -%}
 
@@ -57,7 +60,7 @@
     endif
   -%}
 
-  <div class="eva-card{% if secondary_media != blank %} eva-card--has-secondary{% endif %}{% if card_style == 'simple' %} eva-card--simple{% endif %}">
+  <div class="eva-card{% if secondary_media != blank %} eva-card--has-secondary{% endif %}{% if card_style == 'simple' %} eva-card--simple{% endif %}{% if button_layout != 'none' %} eva-card--has-actions{% endif %}">
     <div class="eva-card__media eva-media">
       {%- if media != blank -%}
         {{
@@ -170,6 +173,10 @@
         {{ price_text }}
       {%- endif -%}
     </p>
+
+    {%- if button_layout != 'none' -%}
+      {%- render 'eva-card-actions', product: product, layout: button_layout -%}
+    {%- endif -%}
   </div>
 {%- else -%}
   {%- liquid

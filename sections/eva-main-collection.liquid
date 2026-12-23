@@ -198,7 +198,8 @@
                 loading: card_loading,
                 show_secondary_image: section.settings.show_secondary_image,
                 colour_display: section.settings.colour_display,
-                card_style: section.settings.card_style
+                card_style: section.settings.card_style,
+                button_layout: section.settings.card_buttons
               -%}
             </li>
           {%- endfor -%}
@@ -302,6 +303,10 @@
     drawer_id: drawer_id,
     skip_param: skip_param
   -%}
+{%- endif -%}
+
+{%- if section.settings.card_buttons != 'none' and coming_soon == false -%}
+  {%- render 'eva-card-picker' -%}
 {%- endif -%}
 
 {% stylesheet %}
@@ -459,6 +464,19 @@
         { "value": "simple", "label": "t:eva.options.card_simple" }
       ],
       "default": "eva"
+    },
+    {
+      "type": "select",
+      "id": "card_buttons",
+      "label": "t:eva.settings.card_buttons",
+      "info": "t:eva.info.card_buttons",
+      "options": [
+        { "value": "add", "label": "t:eva.options.card_buttons_add" },
+        { "value": "pair", "label": "t:eva.options.card_buttons_pair" },
+        { "value": "stacked", "label": "t:eva.options.card_buttons_stacked" },
+        { "value": "none", "label": "t:eva.options.none" }
+      ],
+      "default": "pair"
     },
     {
       "type": "select",

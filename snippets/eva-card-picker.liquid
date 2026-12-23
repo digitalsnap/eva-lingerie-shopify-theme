@@ -1,0 +1,212 @@
+{%- doc -%}
+  The drawer where shoppers choose a size and colour after pressing a product card's Buy now or Add to
+  cart button (`eva-card-actions`). Render once per page; assets/eva-card-actions.js fills it in.
+
+  @example
+  {% render 'eva-card-picker' %}
+{%- enddoc -%}
+
+<script
+  src="{{ 'eva-card-actions.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+<eva-card-picker
+  data-label-add="{{ 'eva.card.add_to_cart' | t | escape }}"
+  data-label-buy="{{ 'eva.card.buy_now' | t | escape }}"
+  data-label-sold-out="{{ 'eva.product.sold_out' | t | escape }}"
+  data-label-unavailable="{{ 'eva.product.unavailable' | t | escape }}"
+  data-label-value-sold-out="{{ 'eva.product.value_sold_out' | t | escape }}"
+  data-label-added="{{ 'eva.product.added' | t | escape }}"
+  data-label-error="{{ 'eva.product.add_error' | t | escape }}"
+>
+  <dialog-component>
+    <dialog
+      ref="dialog"
+      class="eva-drawer eva-drawer--end eva-scheme-ivory"
+      aria-labelledby="EvaCardPickerTitle"
+      scroll-lock
+    >
+      <div class="eva-drawer__head">
+        <h2 class="eva-eyebrow">{{ 'eva.card.choose_options' | t }}</h2>
+        <button
+          type="button"
+          class="eva-icon-button"
+          on:click="dialog-component/closeDialog"
+          aria-label="{{ 'eva.card.close_options' | t }}"
+        >
+          {%- render 'eva-icon', icon: 'close' -%}
+        </button>
+      </div>
+
+      <form
+        class="eva-card-picker__form"
+        data-picker-form
+      >
+        <div class="eva-card-picker__product">
+          <img
+            class="eva-card-picker__image"
+            alt=""
+            width="80"
+            height="120"
+            data-picker-image
+            hidden
+          >
+          <div>
+            <p
+              id="EvaCardPickerTitle"
+              class="eva-body"
+              data-picker-title
+            ></p>
+            <p
+              class="eva-body"
+              aria-live="polite"
+              data-picker-price
+            ></p>
+          </div>
+        </div>
+
+        <div
+          class="eva-card-picker__options"
+          data-picker-options
+        ></div>
+
+        <button
+          type="submit"
+          class="eva-button eva-button--primary eva-card-picker__submit"
+          data-picker-submit
+        ></button>
+        <p
+          class="eva-card-picker__error"
+          role="alert"
+          data-picker-error
+          hidden
+        ></p>
+      </form>
+    </dialog>
+  </dialog-component>
+
+  <p
+    class="visually-hidden"
+    role="status"
+    data-picker-status
+  ></p>
+</eva-card-picker>
+
+{% stylesheet %}
+  .eva-card-picker__form {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding-block-start: 1.5rem;
+  }
+
+  .eva-card-picker__product {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .eva-card-picker__image {
+    width: 5rem;
+    height: 7.5rem;
+    object-fit: cover;
+  }
+
+  .eva-card-picker__options {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .eva-card-picker__group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .eva-card-picker__group legend {
+    margin-block-end: 0.625rem;
+    padding: 0;
+    font-family: var(--font-subheading--family);
+    font-weight: var(--font-subheading--weight);
+    font-size: 0.6875rem;
+    letter-spacing: var(--eva-tracking-label);
+    text-transform: uppercase;
+  }
+
+  .eva-card-picker__values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .eva-card-picker__value {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.875rem;
+    min-height: 2.875rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--eva-border);
+    background-color: var(--eva-bg);
+    color: var(--eva-fg);
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+
+  .eva-card-picker__value:hover {
+    border-color: var(--eva-fg);
+  }
+
+  .eva-card-picker__value.is-unavailable {
+    color: var(--eva-muted);
+    text-decoration: line-through;
+  }
+
+  .eva-card-picker__value:has(:checked) {
+    background-color: var(--eva-fg);
+    border-color: var(--eva-fg);
+    color: var(--eva-bg);
+  }
+
+  .eva-card-picker__value:has(:focus-visible) {
+    outline: 2px solid var(--eva-fg);
+    outline-offset: 2px;
+  }
+
+  .eva-card-picker__value input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .eva-card-picker__submit {
+    width: 100%;
+    min-height: 3.125rem;
+  }
+
+  .eva-card-picker__submit:disabled {
+    background-color: var(--eva-grey);
+    border-color: var(--eva-grey);
+    color: var(--eva-ivory);
+    cursor: not-allowed;
+  }
+
+  .eva-card-picker__submit[aria-busy='true'] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .eva-card-picker__error {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--eva-wine);
+  }
+{% endstylesheet %}

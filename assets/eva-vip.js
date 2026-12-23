@@ -63,13 +63,60 @@ function sentBy(formId) {
   return true;
 }
 
+/** The Shopify customer event a VIP sign-up publishes, for a Customer events pixel to pass to Meta. */
+const LEAD_EVENT = 'eva_vip_lead';
+
+let leadTracked = false;
+
+/**
+ * Reports a VIP sign-up to the Meta Pixel as a Lead, once per page load. Runs when the page comes
+ * back from Shopify showing the code; the code view then drops ?customer_posted=true, so a refresh
+ * doesn't count the sign-up again.
+ *
+ * A pixel loaded on the page itself gets the Lead straight away. The Facebook & Instagram app and
+ * custom pixels run in Shopify's sandbox, out of the theme's reach, so otherwise the sign-up goes
+ * out as the customer event `eva_vip_lead`; a custom pixel in Settings > Customer events subscribes
+ * to it and sends Meta the Lead.
+ * @param {string} source
+ */
+function trackLead(source) {
+  if (leadTracked || window.Shopify?.designMode) return;
+  leadTracked = true;
+
+  const params = { content_name: 'Eva VIP', content_category: source || 'eva-vip' };
+  // Lets Meta drop a copy of this Lead sent another way (a second pixel or the Conversions API).
+  const eventId = `eva-vip-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
+  if (typeof window.fbq === 'function') {
+    window.fbq('track', 'Lead', params, { eventID: eventId });
+    return;
+  }
+  publishEvent(LEAD_EVENT, { ...params, event_id: eventId });
+}
+
+/**
+ * Publishes a custom customer event to the shop's web pixels. Shopify's pixel manager comes with
+ * content_for_header and may still be starting up, so this waits up to five seconds for it.
+ * @param {string} name
+ * @param {Record<string, unknown>} data
+ * @param {number} [tries]
+ */
+function publishEvent(name, data, tries = 0) {
+  const analytics = window.Shopify?.analytics;
+  if (typeof analytics?.publish === 'function') {
+    analytics.publish(name, data);
+  } else if (tries < 20) {
+    window.setTimeout(() => publishEvent(name, data, tries + 1), 250);
+  }
+}
+
 /**
  * <eva-vip-signup> — the VIP form and unlocked code (snippets/eva-vip-form.liquid), on the Eva VIP
  * page and in the pop-up.
  *
- * After a sign-up from this form it saves the code to the bag through Shopify's discount link, so
- * it applies at checkout, and offers to copy it. A sign-up from another form on the page puts the
- * sign-up view back.
+ * After a sign-up from this form it reports a Lead to the Meta Pixel, saves the code to the bag
+ * through Shopify's discount link, so it applies at checkout, and offers to copy it. A sign-up from
+ * another form on the page puts the sign-up view back.
  */
 class EvaVipSignup extends HTMLElement {
   get #form() {
@@ -122,6 +169,7 @@ class EvaVipSignup extends HTMLElement {
     writeState('joined');
     this.#labelDialog('code');
     this.#cleanUrl();
+    trackLead(this.dataset.source ?? '');
     this.#applyDiscount();
   }
 

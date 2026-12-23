@@ -5,8 +5,9 @@
 
   Shopify's customer form saves the email as a customer with email marketing consent and the tags
   below; the Eva VIP email list is the customer segment of the VIP tag. The code is rendered only
-  after a sign-up. assets/eva-vip.js then saves it to the bag, and the shop button goes through
-  Shopify's /discount/CODE link, so it applies at checkout with or without JavaScript.
+  after a sign-up. assets/eva-vip.js then saves it to the bag and reports the sign-up to the Meta
+  Pixel as a Lead (tagged with the source tag), and the shop button goes through Shopify's
+  /discount/CODE link, so it applies at checkout with or without JavaScript.
 
   Accepts:
   - section {section}: the section whose settings fill the form
@@ -63,6 +64,9 @@
     class="eva-vip eva-vip--{{ align | default: 'center' }}"
     data-view="{% if unlocked %}code{% else %}form{% endif %}"
     data-root="{{ routes.root_url }}"
+    {% if source_tag != blank %}
+      data-source="{{ source_tag | escape }}"
+    {% endif %}
     {% if unlocked and code != blank %}
       data-code="{{ code | escape }}"
     {% endif %}

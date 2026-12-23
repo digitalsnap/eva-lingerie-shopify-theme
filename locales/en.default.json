@@ -399,7 +399,13 @@
       "sale": "Sale",
       "sold_out": "Sold out",
       "new": "New",
-      "placeholder_title": "Product title"
+      "placeholder_title": "Product title",
+      "add_to_cart": "Add to cart",
+      "add_to_cart_product": "Add to cart: {{ title }}",
+      "buy_now": "Buy now",
+      "buy_now_product": "Buy now: {{ title }}",
+      "choose_options": "Choose your options",
+      "close_options": "Close options"
     },
     "newsletter": {
       "email_label": "Email address",

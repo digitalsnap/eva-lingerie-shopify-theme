@@ -1,0 +1,183 @@
+{%- doc -%}
+  Buy now and Add to cart buttons for a product card. Every button in a layout is the same size.
+  A product with one variant is added straight away. A product with options opens the picker from
+  `eva-card-picker`, so nobody gets a size they didn't choose. Without JavaScript the first kind posts
+  to the cart as usual and the second goes to the product page.
+
+  @param {product} product - The product to sell.
+  @param {string} layout - 'add' (one Add to cart button), 'pair' (Buy now beside a cart icon) or
+    'stacked' (Buy now above Add to cart, both with text).
+
+  @example
+  {% render 'eva-card-actions', product: product, layout: 'pair' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+
+  # Liquid lists at most 250 variants; a larger product is chosen on its own page.
+  assign has_options = false
+  if product.variants_count > 1
+    assign has_options = true
+  endif
+-%}
+
+<div class="eva-card__actions eva-card__actions--{{ layout }}">
+  {%- if product.available == false -%}
+    <button
+      type="button"
+      class="eva-button eva-button--outline eva-card__sold-out"
+      disabled
+    >
+      {{- 'eva.card.sold_out' | t -}}
+    </button>
+  {%- else -%}
+    <form
+      {% if has_options %}
+        action="{{ product.url }}"
+        method="get"
+      {% else %}
+        action="{{ routes.cart_add_url }}"
+        method="post"
+      {% endif %}
+      data-eva-card-form
+      data-product-id="{{ product.id }}"
+      data-product-title="{{ product.title | escape }}"
+    >
+      {%- unless has_options -%}
+        <input
+          type="hidden"
+          name="id"
+          value="{{ variant.id }}"
+        >
+      {%- endunless -%}
+
+      {%- unless layout == 'add' -%}
+        <button
+          type="submit"
+          class="eva-button eva-button--primary"
+          data-action="buy"
+          {% if has_options %}
+            aria-haspopup="dialog"
+          {% else %}
+            name="return_to"
+            value="/checkout"
+          {% endif %}
+          aria-label="{{ 'eva.card.buy_now_product' | t: title: product.title | escape }}"
+        >
+          {{- 'eva.card.buy_now' | t -}}
+        </button>
+      {%- endunless -%}
+
+      <button
+        type="submit"
+        class="eva-button eva-button--{% if layout == 'add' %}primary{% else %}outline{% endif %}"
+        data-action="add"
+        {% if has_options %}
+          aria-haspopup="dialog"
+        {% endif %}
+        aria-label="{{ 'eva.card.add_to_cart_product' | t: title: product.title | escape }}"
+      >
+        {%- if layout == 'pair' -%}
+          {%- render 'eva-icon', icon: 'cart' -%}
+        {%- else -%}
+          {{- 'eva.card.add_to_cart' | t -}}
+        {%- endif -%}
+      </button>
+    </form>
+    <p
+      class="eva-card__error"
+      role="alert"
+      data-card-error
+      hidden
+    ></p>
+
+    {%- if has_options and product.variants_count <= 250 -%}
+      <script
+        type="application/json"
+        data-card-product
+      >
+        {
+          "options": [
+            {%- for option in product.options_with_values -%}
+              { "name": {{ option.name | json }}, "values": {{ option.values | map: 'name' | json }} }
+              {%- unless forloop.last %},{% endunless -%}
+            {%- endfor -%}
+          ],
+          "variants": [
+            {%- for item in product.variants -%}
+              {
+                "id": {{ item.id }},
+                "options": {{ item.options | json }},
+                "available": {{ item.available | json }},
+                "price": {{ item.price | money | strip_html | json }}
+              }
+              {%- unless forloop.last %},{% endunless -%}
+            {%- endfor -%}
+          ]
+        }
+      </script>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  /* Cards in a row share the tallest card's height, so their buttons line up. */
+  .eva-card--has-actions {
+    height: 100%;
+  }
+
+  /* Above the title link, which covers the whole card. */
+  .eva-card__actions {
+    position: relative;
+    z-index: 2;
+    margin-block-start: auto;
+    padding-block-start: 0.625rem;
+  }
+
+  .eva-card__actions form {
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .eva-card__actions--pair form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eva-card__actions .eva-button {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.25rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .eva-card__actions .eva-button:disabled {
+    border-color: var(--eva-line, var(--eva-border));
+    background-color: transparent;
+    color: var(--eva-muted, currentcolor);
+    cursor: not-allowed;
+  }
+
+  .eva-card__actions .eva-button[aria-busy='true'] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .eva-card__error {
+    margin: 0.5rem 0 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--eva-wine);
+  }
+
+  @media screen and (min-width: 990px) {
+    .eva-card__actions .eva-button {
+      letter-spacing: 0.16em;
+    }
+  }
+{% endstylesheet %}

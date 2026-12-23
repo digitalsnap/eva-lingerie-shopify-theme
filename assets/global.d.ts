@@ -13,6 +13,12 @@ declare global {
     loadFeatures(features: ShopifyFeature[], callback?: LoadCallback): void;
     ModelViewerUI?: ModelViewer;
     visualPreviewMode: boolean;
+    /** The storefront's root path for the current market and language, e.g. "/" or "/en-us/". */
+    routes?: { root: string };
+    /** Shopify's customer events (from content_for_header): sends a custom event to web pixels. */
+    analytics?: {
+      publish(name: string, data?: Record<string, unknown>): void;
+    };
   }
 
   interface Theme {
@@ -55,6 +61,8 @@ declare global {
 
   interface Window {
     Shopify: Shopify;
+    /** The Meta Pixel, only when it is loaded on the page itself rather than in Shopify's sandbox. */
+    fbq?: (...args: unknown[]) => void;
     navigation?: {
       activation?: NavigationActivation;
     };
