@@ -74,7 +74,7 @@
 {%- capture size_guide_button -%}
   <button
     type="button"
-    class="eva-link eva-product__size-guide"
+    class="eva-product__size-guide"
     on:click="#{{ size_guide_id }}/showDialog"
     aria-haspopup="dialog"
   >
@@ -376,7 +376,7 @@
                   {%- if is_size and size_guide_position == 'size_option' -%}
                     <button
                       type="button"
-                      class="eva-link eva-option__guide"
+                      class="eva-product__size-guide eva-option__guide"
                       on:click="#{{ size_guide_id }}/showDialog"
                       aria-haspopup="dialog"
                     >
@@ -745,19 +745,6 @@
     font-size: 0.8125rem;
   }
 
-  .eva-option__guide {
-    position: absolute;
-    inset-block-start: -0.25rem;
-    inset-inline-end: 0;
-    padding: 0.25rem 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-    letter-spacing: 0.08em;
-    text-transform: none;
-    font-size: 0.75rem;
-  }
-
   .eva-option__values {
     display: flex;
     flex-wrap: wrap;
@@ -957,14 +944,45 @@
     border-block-start: 1px solid var(--eva-line);
   }
 
+  /* Matches the size buttons (.eva-option__value), square or rounded with them. */
   .eva-product__size-guide {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     justify-self: start;
     align-self: start;
-    min-height: 2.75rem;
-    padding: 0;
-    border: 0;
-    background: none;
+    min-height: 2.875rem;
+    padding: 0 1rem;
+    border: 1px solid var(--eva-border);
+    border-radius: 0;
+    background-color: #fff;
+    color: var(--eva-charcoal);
+    font: inherit;
+    font-size: 0.8125rem;
     cursor: pointer;
+  }
+
+  .eva-product--options-rounded .eva-product__size-guide {
+    border-radius: 999px;
+  }
+
+  .eva-product__size-guide:hover {
+    border-color: var(--eva-charcoal);
+  }
+
+  .eva-product__size-guide:focus-visible {
+    outline: 2px solid var(--eva-charcoal);
+    outline-offset: 2px;
+  }
+
+  /* Beside the size option: smaller, to fit on the option's title row. */
+  .eva-product__size-guide.eva-option__guide {
+    position: absolute;
+    inset-block-start: -2.125rem;
+    inset-inline-end: 0;
+    min-height: 2rem;
+    padding-inline: 0.875rem;
+    font-size: 0.75rem;
   }
 
   @media screen and (min-width: 990px) {
