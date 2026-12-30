@@ -1,0 +1,194 @@
+{%- doc -%}
+  Size guide pop-up: a centred dialog with one of two measurement tables. Opened by any button with
+  on:click="#<id>/showDialog". Column names and notes are in the language files; the numbers are here.
+
+  To add a guide: add a `when` branch with its columns (keys of eva.size_guide.columns), its rows
+  (separated by ';', cells by '|') and its notes, then use its name as the product metafield value.
+
+  @param {string} id - The id for the pop-up's dialog-component.
+  @param {string} guide - 'romasizeguide1' or 'evalingeriesizeguide1'.
+
+  @example
+  {% render 'eva-size-guide', id: 'EvaSizeGuide', guide: 'romasizeguide1' %}
+{%- enddoc -%}
+
+{%- liquid
+  case guide
+    when 'romasizeguide1'
+      assign columns = 'size|bust|waist|hips' | split: '|'
+      assign rows = 'O/S|32–38|22–28|33–39;S|32–34|23–25|34–36;S/M|32–36|23–27|34–38;M|34–37|25–28|36–39;M/L|34–39|25–30|36–40;L|37–40|28–31|39–41;L/XL|37–41|28–33|39–43' | split: ';'
+      assign unit_text = 'eva.size_guide.unit_in' | t
+      assign note_text = 'eva.size_guide.one_size_note' | t
+    else
+      assign columns = 'size|underbust|cup_height|body_length|waist' | split: '|'
+      assign rows = 'S|64–88|19.5|57|58–90;M|68–92|20.5|58.5|62–94;L|72–96|21.5|60|66–98' | split: ';'
+      assign unit_text = 'eva.size_guide.unit_cm' | t
+      assign note_text = 'eva.size_guide.vary_note' | t
+  endcase
+-%}
+
+<dialog-component id="{{ id }}">
+  <dialog
+    ref="dialog"
+    class="eva-size-guide eva-scheme-ivory"
+    aria-labelledby="{{ id }}-Title"
+    scroll-lock
+  >
+    <button
+      type="button"
+      class="eva-icon-button eva-size-guide__close"
+      on:click="dialog-component/closeDialog"
+      aria-label="{{ 'eva.product.close_size_guide' | t }}"
+    >
+      {%- render 'eva-icon', icon: 'close' -%}
+    </button>
+
+    <p class="eva-size-guide__brand">{{ 'eva.size_guide.brand' | t }}</p>
+    <h2
+      id="{{ id }}-Title"
+      class="eva-heading eva-heading--sm eva-size-guide__title"
+    >
+      {{- 'eva.size_guide.title' | t -}}
+    </h2>
+    <p class="eva-body eva-size-guide__unit">{{ unit_text }}</p>
+
+    <table class="eva-size-guide__table">
+      <thead>
+        <tr>
+          {%- for column in columns -%}
+            {%- assign column_key = 'eva.size_guide.columns.' | append: column -%}
+            <th scope="col">{{ column_key | t }}</th>
+          {%- endfor -%}
+        </tr>
+      </thead>
+      <tbody>
+        {%- for row in rows -%}
+          {%- assign cells = row | split: '|' -%}
+          <tr>
+            {%- for cell in cells -%}
+              {%- if forloop.first -%}
+                <th scope="row">{{ cell }}</th>
+              {%- else -%}
+                <td>{{ cell }}</td>
+              {%- endif -%}
+            {%- endfor -%}
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+
+    <p class="eva-caption eva-size-guide__note">{{ note_text }}</p>
+  </dialog>
+</dialog-component>
+
+{% stylesheet %}
+  .eva-size-guide {
+    width: min(40rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 2rem 1rem;
+    border: 0;
+    overflow-y: auto;
+    text-align: center;
+  }
+
+  .eva-size-guide::backdrop {
+    background-color: rgb(43 34 38 / 0.45);
+  }
+
+  .eva-size-guide[open] {
+    animation: eva-size-guide-in 0.2s var(--eva-ease);
+  }
+
+  .eva-size-guide.dialog-closing {
+    animation: eva-size-guide-in 0.15s var(--eva-ease) reverse forwards;
+  }
+
+  @keyframes eva-size-guide-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .eva-size-guide__close {
+    position: absolute;
+    inset-block-start: 0.25rem;
+    inset-inline-end: 0.25rem;
+  }
+
+  .eva-size-guide__brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 0.75rem;
+    padding-inline: 2rem;
+    font-family: var(--font-heading--family);
+    font-size: 1rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+
+  .eva-size-guide__brand::before,
+  .eva-size-guide__brand::after {
+    content: '';
+    flex: 1;
+    border-block-start: 1px solid var(--eva-gold);
+  }
+
+  .eva-size-guide__title {
+    text-transform: uppercase;
+  }
+
+  .eva-size-guide__unit {
+    margin-block: 0.25rem 1.25rem;
+  }
+
+  .eva-size-guide__table {
+    width: 100%;
+    border-collapse: collapse;
+    border-block-start: 1px solid var(--eva-gold);
+    font-family: var(--font-body--family);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .eva-size-guide__table :is(th, td) {
+    padding: 0.75rem 0.25rem;
+    border-block-end: 1px solid var(--eva-gold);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .eva-size-guide__table td {
+    white-space: nowrap;
+  }
+
+  .eva-size-guide__table thead th {
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .eva-size-guide__note {
+    max-width: 28rem;
+    margin: 1.25rem auto 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .eva-size-guide {
+      padding: 2.5rem;
+    }
+
+    .eva-size-guide__table :is(th, td) {
+      font-size: 1.0625rem;
+    }
+
+    .eva-size-guide__table thead th {
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+    }
+  }
+{% endstylesheet %}

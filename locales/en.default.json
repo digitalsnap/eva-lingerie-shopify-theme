@@ -474,6 +474,23 @@
       "choose_variant": "Options",
       "quantity": "Quantity"
     },
+    "size_guide": {
+      "brand": "Eva Lingerie",
+      "title": "Size guide",
+      "unit_cm": "Measurements in cm",
+      "unit_in": "Measurements in inches",
+      "vary_note": "Garment measurements may vary by 1–2 cm. Please refer to this guide when choosing your size.",
+      "one_size_note": "O/S = One Size",
+      "columns": {
+        "size": "Size",
+        "bust": "Bust",
+        "underbust": "Underbust",
+        "cup_height": "Cup height",
+        "body_length": "Body length",
+        "waist": "Waist",
+        "hips": "Hips"
+      }
+    },
     "cart": {
       "item_count": {
         "one": "{{ count }} item",

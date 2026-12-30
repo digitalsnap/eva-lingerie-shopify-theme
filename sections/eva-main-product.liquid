@@ -9,8 +9,39 @@
   assign form_id = 'EvaProductForm-' | append: section.id
   assign gallery_id = 'EvaGallery-' | append: section.id
   assign size_guide_id = 'EvaSizeGuide-' | append: section.id
-  assign size_guide = section.settings.size_guide_page
   assign size_option_name = section.settings.size_option_name | downcase | strip
+
+  # Which size guide: the product's metafield (a guide's name, or "none" to hide it), else by vendor.
+  assign size_guide = ''
+  if section.settings.show_size_guide and product.gift_card? == false
+    assign metafield_parts = section.settings.size_guide_metafield | strip | split: '.'
+    if metafield_parts.size == 2
+      assign size_guide = product.metafields[metafield_parts[0]][metafield_parts[1]].value | downcase | strip
+    endif
+
+    unless size_guide == 'romasizeguide1' or size_guide == 'evalingeriesizeguide1' or size_guide == 'none'
+      assign size_guide = 'evalingeriesizeguide1'
+      assign product_vendor = product.vendor | downcase
+      if product_vendor contains 'roma'
+        assign size_guide = 'romasizeguide1'
+      endif
+    endunless
+  endif
+
+  # Where its button goes. Beside the size option needs one; other products get it under the quantity.
+  assign size_guide_position = ''
+  if size_guide != '' and size_guide != 'none'
+    assign size_guide_position = section.settings.size_guide_position
+    if size_guide_position == 'size_option'
+      assign size_guide_position = 'below_quantity'
+      for option in product.options
+        assign option_key = option | downcase | strip
+        if option_key == size_option_name
+          assign size_guide_position = 'size_option'
+        endif
+      endfor
+    endif
+  endif
 
   # Breadcrumb and eyebrow collection: the one the visitor came through, else the first real one.
   assign breadcrumb_collection = collection
@@ -39,6 +70,17 @@
     assign on_sale = true
   endif
 -%}
+
+{%- capture size_guide_button -%}
+  <button
+    type="button"
+    class="eva-link eva-product__size-guide"
+    on:click="#{{ size_guide_id }}/showDialog"
+    aria-haspopup="dialog"
+  >
+    {{- section.settings.size_guide_label | default: 'Size guide' | escape -}}
+  </button>
+{%- endcapture -%}
 
 <script
   src="{{ 'eva-product.js' | asset_url }}"
@@ -331,7 +373,7 @@
                     {%- endif -%}
                   </legend>
 
-                  {%- if is_size and size_guide != blank -%}
+                  {%- if is_size and size_guide_position == 'size_option' -%}
                     <button
                       type="button"
                       class="eva-link eva-option__guide"
@@ -405,6 +447,8 @@
               </script>
             {%- endunless -%}
 
+            {%- if size_guide_position == 'above_quantity' -%}{{ size_guide_button }}{%- endif -%}
+
             {%- if section.settings.show_quantity -%}
               {%- assign quantity_id = 'EvaQuantity-' | append: section.id -%}
               <div class="eva-product__quantity">
@@ -444,6 +488,8 @@
               </div>
             {%- endif -%}
 
+            {%- if size_guide_position == 'below_quantity' -%}{{ size_guide_button }}{%- endif -%}
+
             <button
               type="submit"
               name="add"
@@ -465,6 +511,8 @@
             {%- if section.settings.show_dynamic_checkout -%}
               {{ form | payment_button }}
             {%- endif -%}
+
+            {%- if size_guide_position == 'below_add' -%}{{ size_guide_button }}{%- endif -%}
 
             <p
               class="eva-product__error"
@@ -488,6 +536,8 @@
           <div class="eva-body eva-rte eva-product__description">{{ product.description }}</div>
         {%- endif -%}
 
+        {%- if size_guide_position == 'above_details' -%}{{ size_guide_button }}{%- endif -%}
+
         <div class="eva-product__details">
           {% content_for 'blocks' %}
         </div>
@@ -496,33 +546,8 @@
   </div>
 </div>
 
-{%- if size_guide != blank -%}
-  <dialog-component id="{{ size_guide_id }}">
-    <dialog
-      ref="dialog"
-      class="eva-drawer eva-drawer--end eva-scheme-ivory eva-size-guide"
-      aria-labelledby="{{ size_guide_id }}-Title"
-      scroll-lock
-    >
-      <div class="eva-drawer__head">
-        <h2
-          id="{{ size_guide_id }}-Title"
-          class="eva-eyebrow"
-        >
-          {{- size_guide.title | escape -}}
-        </h2>
-        <button
-          type="button"
-          class="eva-icon-button"
-          on:click="dialog-component/closeDialog"
-          aria-label="{{ 'eva.product.close_size_guide' | t }}"
-        >
-          {%- render 'eva-icon', icon: 'close' -%}
-        </button>
-      </div>
-      <div class="eva-body eva-rte eva-size-guide__content">{{ size_guide.content }}</div>
-    </dialog>
-  </dialog-component>
+{%- if size_guide_position != '' -%}
+  {%- render 'eva-size-guide', id: size_guide_id, guide: size_guide -%}
 {%- endif -%}
 
 {%- comment -%}
@@ -932,20 +957,14 @@
     border-block-start: 1px solid var(--eva-line);
   }
 
-  .eva-size-guide__content table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.8125rem;
-  }
-
-  .eva-size-guide__content :is(th, td) {
-    padding: 0.5rem;
-    border-block-end: 1px solid var(--eva-line);
-    text-align: start;
-  }
-
-  .eva-size-guide__content {
-    padding-block: 1.5rem;
+  .eva-product__size-guide {
+    justify-self: start;
+    align-self: start;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
   }
 
   @media screen and (min-width: 990px) {
@@ -1108,17 +1127,40 @@
       "content": "t:eva.content.size_guide"
     },
     {
+      "type": "checkbox",
+      "id": "show_size_guide",
+      "label": "t:eva.settings.show_size_guide",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "size_guide_position",
+      "label": "t:eva.settings.size_guide_position",
+      "options": [
+        { "value": "size_option", "label": "t:eva.options.size_guide_size_option" },
+        { "value": "above_quantity", "label": "t:eva.options.size_guide_above_quantity" },
+        { "value": "below_quantity", "label": "t:eva.options.size_guide_below_quantity" },
+        { "value": "below_add", "label": "t:eva.options.size_guide_below_add" },
+        { "value": "above_details", "label": "t:eva.options.size_guide_above_details" }
+      ],
+      "default": "below_quantity",
+      "visible_if": "{{ section.settings.show_size_guide }}"
+    },
+    {
       "type": "text",
       "id": "size_option_name",
       "label": "t:eva.settings.size_option_name",
       "info": "t:eva.info.size_option_name",
-      "default": "Size"
+      "default": "Size",
+      "visible_if": "{{ section.settings.size_guide_position == 'size_option' }}"
     },
     {
-      "type": "page",
-      "id": "size_guide_page",
-      "label": "t:eva.settings.size_guide_page",
-      "info": "t:eva.info.size_guide_page"
+      "type": "text",
+      "id": "size_guide_metafield",
+      "label": "t:eva.settings.size_guide_metafield",
+      "info": "t:eva.info.size_guide_metafield",
+      "default": "custom.size_guide",
+      "visible_if": "{{ section.settings.show_size_guide }}"
     },
     {
       "type": "text",
